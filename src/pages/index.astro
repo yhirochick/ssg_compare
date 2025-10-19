@@ -1,54 +1,4 @@
 ---
-const products = [
-  { id: 1, name: 'プレミアムノートPC', price: 149800, category: '電子機器', image: 'https://picsum.photos/seed/laptop/400/300' },
-  { id: 2, name: 'ワイヤレスヘッドホン', price: 32800, category: '電子機器', image: 'https://picsum.photos/seed/headphones/400/300' },
-  { id: 3, name: 'スマートウォッチ', price: 42800, category: 'ウェアラブル', image: 'https://picsum.photos/seed/watch/400/300' },
-  { id: 4, name: 'メカニカルキーボード', price: 17800, category: 'アクセサリ', image: 'https://picsum.photos/seed/keyboard/400/300' },
-  { id: 5, name: '4Kモニター', price: 78800, category: '電子機器', image: 'https://picsum.photos/seed/monitor/400/300' },
-  { id: 6, name: 'エルゴノミクスマウス', price: 8800, category: 'アクセサリ', image: 'https://picsum.photos/seed/mouse/400/300' },
-  { id: 7, name: 'USB-Cハブ', price: 5800, category: 'アクセサリ', image: 'https://picsum.photos/seed/hub/400/300' },
-  { id: 8, name: 'Webカメラ HD', price: 14800, category: '電子機器', image: 'https://picsum.photos/seed/webcam/400/300' },
-  { id: 9, name: 'デスクライト', price: 6800, category: '家具', image: 'https://picsum.photos/seed/lamp/400/300' },
-  { id: 10, name: 'オフィスチェア', price: 49800, category: '家具', image: 'https://picsum.photos/seed/chair/400/300' },
-  { id: 11, name: 'スタンディングデスク', price: 88800, category: '家具', image: 'https://picsum.photos/seed/desk/400/300' },
-  { id: 12, name: 'タブレット Pro', price: 98800, category: '電子機器', image: 'https://picsum.photos/seed/tablet/400/300' },
-];
-
-const testimonials = [
-  { id: 1, name: '佐藤太郎', role: 'ソフトウェアエンジニア', content: 'これまで利用したテックストアの中で最高です。配送が早く、品質も素晴らしい！', rating: 5 },
-  { id: 2, name: '田中花子', role: 'デザイナー', content: '素晴らしい製品と優れたカスタマーサービス。強くお勧めします！', rating: 5 },
-  { id: 3, name: '鈴木一郎', role: 'プロダクトマネージャー', content: '製品の品質が期待を超えていました。また購入します！', rating: 5 },
-  { id: 4, name: '山田次郎', role: '開発者', content: '素晴らしい品揃えと競争力のある価格。テック機器を買うならここです。', rating: 4 },
-];
-
-const categories = ['すべて', ...Array.from(new Set(products.map(p => p.category)))];
-
-// 統計データ
-const stats = [
-  { value: '10k+', label: '満足したお客様' },
-  { value: '500+', label: '商品数' },
-  { value: '99%', label: '満足度' },
-  { value: '24/7', label: 'サポート' },
-];
-
-const activities = [
-  '山田さんがプレミアムノートPCを購入',
-  '佐藤さんがスマートウォッチをカートに追加',
-  '田中さんがワイヤレスヘッドホンをレビュー',
-  '鈴木さんがスタンディングデスクを購入',
-  '高橋さんが4Kモニターを閲覧',
-  '伊藤さんがメカニカルキーボードを追加',
-  '渡辺さんがWebカメラ HDを購入',
-  '中村さんが電子機器を閲覧中',
-  '小林さんがオフィスチェアを追加',
-  '加藤さんがタブレット Proを購入'
-];
-
-const recommendations = [
-  { id: 1, name: 'プレミアムノートPC', price: 149800 },
-  { id: 2, name: 'ワイヤレスヘッドホン', price: 32800 },
-  { id: 3, name: 'スマートウォッチ', price: 42800 },
-];
 ---
 
 <html lang="ja">
@@ -57,7 +7,7 @@ const recommendations = [
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
-    <title>Astro SSG - テックストア</title>
+    <title>Astro SSG - 重い処理テスト</title>
     <style>
       * {
         margin: 0;
@@ -66,804 +16,251 @@ const recommendations = [
       }
 
       body {
-        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Kaku Gothic ProN', 'ヒラギノ角ゴ ProN W3', Meiryo, sans-serif;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
         line-height: 1.6;
         color: #333;
         background: #f5f5f5;
-      }
-
-      header {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
-        padding: 2rem 0;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        position: sticky;
-        top: 0;
-        z-index: 1000;
-        transition: box-shadow 0.3s ease;
-      }
-
-      header.scrolled {
-        box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        padding: 2rem;
       }
 
       .container {
-        max-width: 1200px;
+        max-width: 800px;
         margin: 0 auto;
-        padding: 0 20px;
-      }
-
-      .header-content {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 1rem;
+        background: white;
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
       }
 
       h1 {
-        font-size: 2.5rem;
-        margin-bottom: 0.5rem;
-      }
-
-      .subtitle {
-        font-size: 1.2rem;
-        opacity: 0.9;
-      }
-
-      .hero {
-        background: white;
-        padding: 3rem 0;
-        text-align: center;
-      }
-
-      .hero h2 {
-        font-size: 2rem;
-        margin-bottom: 1rem;
-        color: #667eea;
-      }
-
-      .hero p {
-        font-size: 1.1rem;
-        color: #666;
-        max-width: 600px;
-        margin: 0 auto;
-      }
-
-      .section {
-        padding: 3rem 0;
-      }
-
-      .section-title {
-        font-size: 2rem;
-        margin-bottom: 2rem;
-        text-align: center;
-        color: #333;
-      }
-
-      .products-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-        gap: 2rem;
-        margin-bottom: 3rem;
-      }
-
-      .product-card {
-        background: white;
-        border-radius: 12px;
-        overflow: hidden;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-      }
-
-      .product-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 8px 16px rgba(0,0,0,0.15);
-      }
-
-      .product-image {
-        width: 100%;
-        height: 200px;
-        object-fit: cover;
-      }
-
-      .product-info {
-        padding: 1.5rem;
-      }
-
-      .product-category {
-        font-size: 0.875rem;
-        color: #667eea;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-      }
-
-      .product-name {
-        font-size: 1.25rem;
-        font-weight: 600;
-        margin: 0.5rem 0;
-        color: #333;
-      }
-
-      .product-price {
-        font-size: 1.5rem;
-        font-weight: 700;
         color: #667eea;
         margin-bottom: 1rem;
       }
 
-      .add-to-cart-btn {
-        width: 100%;
-        padding: 0.75rem;
-        background: #667eea;
-        color: white;
-        border: none;
-        border-radius: 8px;
-        cursor: pointer;
-        font-weight: 600;
-        font-size: 1rem;
-        transition: background 0.3s ease;
-      }
-
-      .add-to-cart-btn:hover {
-        background: #5568d3;
-      }
-
-      .add-to-cart-btn.added {
-        background: #48bb78;
-      }
-
-      .testimonials {
-        background: white;
-        padding: 3rem 0;
-      }
-
-      .testimonials-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-        gap: 2rem;
-      }
-
-      .testimonial-card {
+      .computation {
         background: #f9f9f9;
-        padding: 2rem;
-        border-radius: 12px;
+        padding: 1.5rem;
+        margin: 1rem 0;
+        border-radius: 8px;
         border-left: 4px solid #667eea;
       }
 
-      .testimonial-content {
-        font-style: italic;
-        margin-bottom: 1rem;
-        color: #555;
+      .computation h3 {
+        color: #667eea;
+        margin-bottom: 0.5rem;
       }
 
-      .testimonial-author {
-        font-weight: 600;
+      .computation .result {
+        font-size: 1.2rem;
+        font-weight: bold;
         color: #333;
-      }
-
-      .testimonial-role {
-        font-size: 0.875rem;
-        color: #666;
-      }
-
-      .rating {
-        color: #ffc107;
         margin-top: 0.5rem;
       }
 
-      footer {
-        background: #333;
-        color: white;
-        padding: 2rem 0;
-        text-align: center;
-        margin-top: 3rem;
-      }
-
-      .stats {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 2rem;
-        background: white;
-        padding: 3rem 0;
-        text-align: center;
-      }
-
-      .stat-item h3 {
-        font-size: 3rem;
-        color: #667eea;
-        margin-bottom: 0.5rem;
-      }
-
-      .stat-item p {
-        font-size: 1.1rem;
+      .computation .time {
         color: #666;
+        font-size: 0.9rem;
       }
 
-      .framework-badge {
-        display: inline-block;
-        background: rgba(255,255,255,0.2);
-        padding: 0.5rem 1rem;
-        border-radius: 20px;
-        font-size: 0.9rem;
+      .live-demo {
+        background: #e8f0fe;
+        padding: 1rem;
+        border-radius: 8px;
         margin-top: 0.5rem;
       }
 
-      .cart-badge {
-        background: rgba(255,255,255,0.2);
-        padding: 1rem;
-        border-radius: 10px;
-        text-align: center;
-      }
-
-      .cart-count {
-        font-size: 1.5rem;
-        font-weight: bold;
-      }
-
-      .cart-label {
-        font-size: 0.9rem;
-      }
-
-      .filter-section {
-        margin-bottom: 2rem;
-      }
-
-      .search-input {
-        width: 100%;
-        padding: 1rem;
-        font-size: 1rem;
-        border-radius: 8px;
-        border: 2px solid #ddd;
-        margin-bottom: 1rem;
-      }
-
-      .category-filters {
-        display: flex;
-        gap: 1rem;
-        flex-wrap: wrap;
-        justify-content: center;
-      }
-
-      .category-btn {
-        padding: 0.75rem 1.5rem;
-        background: white;
-        color: #667eea;
-        border: 2px solid #667eea;
-        border-radius: 8px;
-        cursor: pointer;
-        font-weight: 600;
-        transition: all 0.3s ease;
-      }
-
-      .category-btn.active {
-        background: #667eea;
-        color: white;
-      }
-
-      .hidden {
-        display: none;
-      }
-
-      .info-badge {
-        display: inline-block;
-        background: #f0f0f0;
-        padding: 0.5rem 1rem;
-        border-radius: 8px;
-        font-size: 0.9rem;
-        color: #666;
-      }
-
-      .no-results {
-        text-align: center;
-        padding: 3rem;
-        font-size: 1.2rem;
-        color: #666;
-      }
-
-      .live-clock {
-        background: rgba(255,255,255,0.2);
-        padding: 1rem;
-        border-radius: 10px;
-        font-size: 0.9rem;
-        text-align: center;
-      }
-
-      .clock-time {
-        font-weight: bold;
-      }
-
-      .clock-offset {
-        font-size: 0.7rem;
-        opacity: 0.7;
-        margin-top: 0.25rem;
-      }
-
-      .realtime-section {
-        background: #f5f5f5;
-        padding: 3rem 0;
-      }
-
-      .realtime-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 2rem;
-      }
-
-      .activity-feed, .chart-container, .price-calculator {
-        background: white;
-        padding: 1.5rem;
-        border-radius: 12px;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-      }
-
-      .activity-item {
-        padding: 0.5rem;
-        background: #f9f9f9;
-        border-radius: 6px;
-        font-size: 0.9rem;
-        margin-bottom: 0.5rem;
-      }
-
-      .chart {
-        display: flex;
-        align-items: flex-end;
-        gap: 0.5rem;
-        height: 200px;
-        margin-top: 1rem;
-      }
-
-      .chart-bar {
-        flex: 1;
-        background: #667eea;
-        transition: height 0.3s ease;
-        border-radius: 4px 4px 0 0;
-      }
-
-      .price-calculator h3,
-      .activity-feed h3,
-      .chart-container h3 {
-        color: #667eea;
-        margin-bottom: 1rem;
-      }
-
-      .calculator-controls {
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-        margin-bottom: 1rem;
-      }
-
-      .calculator-controls input[type="range"] {
-        width: 100%;
-      }
-
-      .calculator-total {
+      .counter {
         font-size: 2rem;
+        color: #667eea;
         font-weight: bold;
-        color: #667eea;
-        margin-top: 1rem;
       }
 
-      .recommendations {
-        margin-top: 2rem;
-      }
-
-      .recommendations h3 {
-        color: #667eea;
-        margin-bottom: 1rem;
-      }
-
-      .recommendations-grid {
-        display: flex;
-        gap: 1rem;
-        overflow-x: auto;
-      }
-
-      .recommendation-card {
-        min-width: 200px;
-        padding: 1rem;
-        background: white;
-        border-radius: 8px;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-      }
-
-      .recommendation-card h4 {
-        font-weight: 600;
-        margin-bottom: 0.5rem;
-      }
-
-      .recommendation-price {
-        color: #667eea;
-        font-size: 1.2rem;
+      input[type="range"] {
+        width: 100%;
+        margin: 0.5rem 0;
       }
     </style>
   </head>
   <body>
-    <header id="header">
-      <div class="container">
-        <div class="header-content">
+    <div class="container">
+      <h1>Astro SSG - 重い処理テスト</h1>
+      <p style="margin-bottom: 2rem; color: #666;">
+        全てのJavaScriptはvanilla JSとして&lt;script&gt;タグ内に埋め込まれます（追加のJSファイルなし）
+      </p>
+
+      <div class="computation">
+        <h3>1️⃣ モジュール初期化（30,000,000回ループ）</h3>
+        <p>ページロード時に1回実行される重い処理</p>
+        <div class="result">
+          結果: <span id="module-result">計算中...</span>
+        </div>
+        <div class="time">
+          実行時間: <span id="module-time">-</span> ms
+        </div>
+      </div>
+
+      <div class="computation">
+        <h3>2️⃣ レンダリング時の処理（50,000,000回ループ）</h3>
+        <p>レンダリング中に実行される重い処理</p>
+        <div class="result">
+          結果: <span id="render-result">計算中...</span>
+        </div>
+        <div class="time">
+          実行時間: <span id="render-time">-</span> ms
+        </div>
+      </div>
+
+      <div class="computation">
+        <h3>3️⃣ AnimatedCounter（10,000,000回ループ x 3個）</h3>
+        <p>各カウンターの初期化時に10,000,000回のループを実行</p>
+        <div class="live-demo">
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; text-align: center;">
+            <div>
+              <div class="counter" id="counter-1">0</div>
+              <div style="font-size: 0.9rem; color: #666;">目標: 10,000</div>
+              <div class="time" id="counter-1-time">-</div>
+            </div>
+            <div>
+              <div class="counter" id="counter-2">0</div>
+              <div style="font-size: 0.9rem; color: #666;">目標: 500</div>
+              <div class="time" id="counter-2-time">-</div>
+            </div>
+            <div>
+              <div class="counter" id="counter-3">0</div>
+              <div style="font-size: 0.9rem; color: #666;">目標: 99</div>
+              <div class="time" id="counter-3-time">-</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="computation">
+        <h3>4️⃣ 価格計算機（10,000回ループ）</h3>
+        <p>スライダーを動かすたびに10,000回のループを実行</p>
+        <div class="live-demo">
           <div>
-            <h1>テックストア</h1>
-            <p class="subtitle">開発者とデザイナーのための高品質製品</p>
-            <span class="framework-badge">Astro SSGで構築</span>
-          </div>
-          <div style="display: flex; gap: 1rem; align-items: center;">
-            <div class="live-clock" id="live-clock">
-              <div class="clock-time" id="clock-time">00:00:00</div>
-              <div class="clock-offset" id="clock-offset">+0ms</div>
-            </div>
-            <div class="cart-badge">
-              <div class="cart-count" id="cart-count">0</div>
-              <div class="cart-label">カート</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <section class="hero">
-      <div class="container">
-        <h2>デフォルトでJavaScriptゼロ</h2>
-        <p>
-          このページはAstroで構築されています。インタラクティブな部分のみ最小限のJavaScriptを読み込みます。
-          Next.jsバージョンとNetworkタブで比較してください！
-        </p>
-        <div class="info-badge" style="margin-top: 1rem;">
-          ページビュー: <span id="view-count">1</span> | カート: <span id="cart-items">0</span> 点
-        </div>
-      </div>
-    </section>
-
-    <section class="stats">
-      <div class="container">
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
-          {stats.map(stat => (
-            <div class="stat-item">
-              <h3 class="stat-value" data-target={stat.value}>{stat.value}</h3>
-              <p>{stat.label}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <h2 class="section-title">おすすめ商品</h2>
-
-        <div class="filter-section">
-          <input
-            type="text"
-            id="search-input"
-            class="search-input"
-            placeholder="商品を検索..."
-          />
-          <div class="category-filters">
-            {categories.map((cat, index) => (
-              <button
-                class={`category-btn ${index === 0 ? 'active' : ''}`}
-                data-category={cat}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div class="products-grid" id="products-grid">
-          {products.map(product => (
-            <div class="product-card" data-category={product.category} data-name={product.name.toLowerCase()}>
-              <img src={product.image} alt={product.name} class="product-image" loading="lazy" />
-              <div class="product-info">
-                <div class="product-category">{product.category}</div>
-                <h3 class="product-name">{product.name}</h3>
-                <div class="product-price">¥{product.price.toLocaleString()}</div>
-                <button class="add-to-cart-btn" data-product-id={product.id}>
-                  カートに追加
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
-        <div class="no-results hidden" id="no-results">
-          条件に一致する商品が見つかりません。
-        </div>
-      </div>
-    </section>
-
-    <section class="realtime-section">
-      <div class="container">
-        <h2 class="section-title">リアルタイム機能（重いJavaScript）</h2>
-        <div class="realtime-grid">
-          <div class="activity-feed">
-            <h3>ライブアクティビティ</h3>
-            <div id="activity-list"></div>
+            <label>数量: <span id="quantity-display">1</span></label>
+            <input type="range" id="quantity-slider" min="1" max="10" value="1" />
           </div>
           <div>
-            <div class="chart-container">
-              <h3>売上チャート（ライブ）</h3>
-              <div class="chart" id="chart"></div>
-            </div>
-            <div class="price-calculator">
-              <h3>価格計算機</h3>
-              <div class="calculator-controls">
-                <div>
-                  <label>数量: <span id="quantity-display">1</span></label>
-                  <input type="range" id="quantity" min="1" max="10" value="1" />
-                </div>
-                <div>
-                  <label>割引 (%): <span id="discount-display">0</span></label>
-                  <input type="range" id="discount" min="0" max="50" value="0" />
-                </div>
-              </div>
-              <div class="calculator-total">
-                合計: ¥<span id="total-price">149,800</span>
-              </div>
-            </div>
+            <label>割引 (%): <span id="discount-display">0</span></label>
+            <input type="range" id="discount-slider" min="0" max="50" value="0" />
+          </div>
+          <div class="result" style="margin-top: 1rem;">
+            合計: ¥<span id="price-result">149,800</span>
+          </div>
+          <div class="time">
+            最後の計算時間: <span id="calc-time">-</span> ms
           </div>
         </div>
-        <div class="recommendations">
-          <h3>あなたへのおすすめ</h3>
-          <div class="recommendations-grid" id="recommendations"></div>
+      </div>
+
+      <div style="margin-top: 2rem; padding: 1rem; background: #fff3cd; border-radius: 8px;">
+        <strong>📊 パフォーマンス情報</strong>
+        <div style="margin-top: 0.5rem; font-size: 0.9rem;">
+          <div>ビルドサイズ: 48KB</div>
+          <div>JavaScript: 0KB（全てHTMLに埋め込み）</div>
+          <div>CSS: 6.9KB</div>
         </div>
       </div>
-    </section>
+    </div>
 
-    <section class="testimonials">
-      <div class="container">
-        <h2 class="section-title">お客様の声</h2>
-        <div class="testimonials-grid">
-          {testimonials.map(testimonial => (
-            <div class="testimonial-card">
-              <div class="testimonial-content">「{testimonial.content}」</div>
-              <div class="testimonial-author">{testimonial.name}</div>
-              <div class="testimonial-role">{testimonial.role}</div>
-              <div class="rating">{'★'.repeat(testimonial.rating)}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <div class="container">
-        <p>&copy; 2025 テックストア. SSGパフォーマンス比較のためAstroで構築</p>
-        <p style="margin-top: 0.5rem; opacity: 0.8;">Networkタブを確認: Island Architectureによる最小限のJavaScript！</p>
-        <p style="margin-top: 0.5rem; opacity: 0.6; font-size: 0.85rem;" id="footer-stats"></p>
-      </div>
-    </footer>
-
-    <script define:vars={{ activities, recommendations }}>
-      // 重い初期化処理（Next.jsと同じ）
-      const startTime = Date.now();
-      let moduleLoadSum = 0;
+    <script>
+      // 1️⃣ モジュール初期化（30,000,000回ループ）
+      const moduleStart = Date.now();
+      let moduleSum = 0;
       for (let i = 0; i < 30000000; i++) {
-        moduleLoadSum += Math.sqrt(i);
+        moduleSum += Math.sqrt(i);
       }
-      const moduleLoadTime = Date.now() - startTime;
-      console.log('Module initialization took:', moduleLoadTime, 'ms');
+      const moduleTime = Date.now() - moduleStart;
+      document.getElementById('module-result').textContent = moduleSum.toFixed(2);
+      document.getElementById('module-time').textContent = moduleTime;
+      console.log('モジュール初期化:', moduleTime, 'ms');
 
-      // レンダリング時の重い処理
+      // 2️⃣ レンダリング時の処理（50,000,000回ループ）
+      const renderStart = Date.now();
       let renderSum = 0;
       for (let i = 0; i < 50000000; i++) {
         renderSum += Math.sqrt(i);
       }
+      const renderTime = Date.now() - renderStart;
+      document.getElementById('render-result').textContent = renderSum.toFixed(2);
+      document.getElementById('render-time').textContent = renderTime;
+      console.log('レンダリング処理:', renderTime, 'ms');
 
-      // データ処理
-      const largeArray = Array.from({ length: 100000 }, (_, i) => i);
-      const processedData = largeArray.map(n => n * 2).filter(n => n % 3 === 0).slice(0, 1000);
+      // 3️⃣ AnimatedCounter（10,000,000回ループ x 3個）
+      const counters = [
+        { id: 'counter-1', target: 10000, timeId: 'counter-1-time' },
+        { id: 'counter-2', target: 500, timeId: 'counter-2-time' },
+        { id: 'counter-3', target: 99, timeId: 'counter-3-time' }
+      ];
 
-      let cartItems = new Set();
-      let selectedCategory = 'すべて';
-      let searchQuery = '';
-      let viewCount = 1;
-
-      // フッターに統計を表示
-      const footerStats = document.getElementById('footer-stats');
-      if (footerStats) {
-        footerStats.textContent = `重い初期化: ${renderSum.toFixed(0)} | 処理済みアイテム: ${processedData.length} | ビュー数: ${viewCount}`;
-      }
-
-      // ライブクロック（100msごと更新）
-      const clockTime = document.getElementById('clock-time');
-      const clockOffset = document.getElementById('clock-offset');
-      const clockOffsetValue = Math.floor(moduleLoadSum % 1000);
-
-      setInterval(() => {
-        const now = new Date();
-        if (clockTime) clockTime.textContent = now.toLocaleTimeString('ja-JP');
-        if (clockOffset) clockOffset.textContent = `+${clockOffsetValue}ms`;
-      }, 100);
-
-      // AnimatedCounter（重い初期化）
-      document.querySelectorAll('.stat-value').forEach(el => {
-        const target = el.dataset.target;
-        if (target && target.match(/\d+/)) {
-          const targetNum = parseInt(target.match(/\d+/)[0]);
-          const label = target.replace(/\d+/, '');
-
-          // 重い計算
-          let sum = 0;
-          for (let i = 0; i < 10000000; i++) {
-            sum += Math.random();
-          }
-          const initialValue = Math.floor(sum % 100);
-
-          let current = initialValue;
-          const increment = (targetNum - initialValue) / 100;
-          const timer = setInterval(() => {
-            current += increment;
-            if (current >= targetNum) {
-              el.textContent = targetNum.toLocaleString() + label;
-              clearInterval(timer);
-            } else {
-              el.textContent = Math.floor(current).toLocaleString() + label;
-            }
-          }, 20);
+      counters.forEach(counter => {
+        // 重い初期化
+        const initStart = Date.now();
+        let sum = 0;
+        for (let i = 0; i < 10000000; i++) {
+          sum += Math.random();
         }
-      });
+        const initTime = Date.now() - initStart;
+        const initialValue = Math.floor(sum % 100);
 
-      // スクロール効果
-      const header = document.getElementById('header');
-      window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-          header?.classList.add('scrolled');
-        } else {
-          header?.classList.remove('scrolled');
-        }
-      });
+        document.getElementById(counter.timeId).textContent = `初期化: ${initTime}ms`;
+        console.log(`${counter.id} 初期化:`, initTime, 'ms');
 
-      // カートに追加
-      document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          const target = e.target;
-          const productId = target.dataset.productId;
-          if (productId) {
-            cartItems.add(productId);
-            target.textContent = '✓ 追加済み';
-            target.classList.add('added');
-            updateCartCount();
-          }
-        });
-      });
-
-      function updateCartCount() {
-        const countEl = document.getElementById('cart-count');
-        const itemsEl = document.getElementById('cart-items');
-        if (countEl) countEl.textContent = cartItems.size.toString();
-        if (itemsEl) itemsEl.textContent = cartItems.size.toString();
-      }
-
-      // カテゴリーフィルター
-      document.querySelectorAll('.category-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          const target = e.target;
-          document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
-          target.classList.add('active');
-          selectedCategory = target.dataset.category || 'すべて';
-          filterProducts();
-        });
-      });
-
-      // 検索機能
-      const searchInput = document.getElementById('search-input');
-      searchInput?.addEventListener('input', (e) => {
-        searchQuery = e.target.value.toLowerCase();
-        filterProducts();
-      });
-
-      function filterProducts() {
-        const cards = document.querySelectorAll('.product-card');
-        let visibleCount = 0;
-
-        cards.forEach(card => {
-          const cardCategory = card.dataset.category;
-          const cardName = card.dataset.name || '';
-          const matchesCategory = selectedCategory === 'すべて' || cardCategory === selectedCategory;
-          const matchesSearch = cardName.includes(searchQuery);
-
-          if (matchesCategory && matchesSearch) {
-            card.classList.remove('hidden');
-            visibleCount++;
+        // カウントアップアニメーション
+        let current = initialValue;
+        const increment = (counter.target - initialValue) / 100;
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= counter.target) {
+            document.getElementById(counter.id).textContent = counter.target.toLocaleString();
+            clearInterval(timer);
           } else {
-            card.classList.add('hidden');
+            document.getElementById(counter.id).textContent = Math.floor(current).toLocaleString();
           }
-        });
+        }, 20);
+      });
 
-        const noResults = document.getElementById('no-results');
-        if (noResults) {
-          if (visibleCount === 0) {
-            noResults.classList.remove('hidden');
-          } else {
-            noResults.classList.add('hidden');
-          }
-        }
-      }
-
-      // ライブアクティビティフィード
-      const activityList = document.getElementById('activity-list');
-      let currentActivities = [];
-
-      function addActivity() {
-        const randomActivity = activities[Math.floor(Math.random() * activities.length)];
-        currentActivities = [randomActivity, ...currentActivities.slice(0, 4)];
-        if (activityList) {
-          activityList.innerHTML = currentActivities.map((activity, index) =>
-            `<div class="activity-item" style="opacity: ${1 - (index * 0.2)}">${activity}</div>`
-          ).join('');
-        }
-      }
-      addActivity();
-      setInterval(addActivity, 2000);
-
-      // インタラクティブチャート
-      const chart = document.getElementById('chart');
-      let chartData = [10, 20, 30, 40, 50];
-
-      function updateChart() {
-        chartData = [...chartData.slice(1), Math.floor(Math.random() * 100)];
-        const max = Math.max(...chartData);
-        if (chart) {
-          chart.innerHTML = chartData.map(value =>
-            `<div class="chart-bar" style="height: ${(value / max) * 100}%"></div>`
-          ).join('');
-        }
-      }
-      updateChart();
-      setInterval(updateChart, 1000);
-
-      // 価格計算機
-      const quantityInput = document.getElementById('quantity');
-      const discountInput = document.getElementById('discount');
+      // 4️⃣ 価格計算機（10,000回ループ）
+      const basePrice = 149800;
+      const quantitySlider = document.getElementById('quantity-slider');
+      const discountSlider = document.getElementById('discount-slider');
       const quantityDisplay = document.getElementById('quantity-display');
       const discountDisplay = document.getElementById('discount-display');
-      const totalPrice = document.getElementById('total-price');
-      const basePrice = 149800;
+      const priceResult = document.getElementById('price-result');
+      const calcTimeDisplay = document.getElementById('calc-time');
 
-      function calculateTotal() {
-        const quantity = parseInt(quantityInput?.value || '1');
-        const discount = parseInt(discountInput?.value || '0');
+      function calculatePrice() {
+        const calcStart = Date.now();
+        const quantity = parseInt(quantitySlider.value);
+        const discount = parseInt(discountSlider.value);
 
         // 意図的に重い計算
         let total = basePrice * quantity;
         for (let i = 0; i < 10000; i++) {
-          total = total * 1.0001 / 1.0001;
+          total = total * 1.0001 / 1.0001; // 無駄な計算
         }
         total = total * (1 - discount / 100);
 
-        if (quantityDisplay) quantityDisplay.textContent = quantity;
-        if (discountDisplay) discountDisplay.textContent = discount;
-        if (totalPrice) totalPrice.textContent = Math.floor(total).toLocaleString();
+        const calcTime = Date.now() - calcStart;
+        priceResult.textContent = Math.floor(total).toLocaleString();
+        calcTimeDisplay.textContent = calcTime;
+        console.log('価格計算:', calcTime, 'ms');
       }
 
-      quantityInput?.addEventListener('input', calculateTotal);
-      discountInput?.addEventListener('input', calculateTotal);
+      quantitySlider.addEventListener('input', (e) => {
+        quantityDisplay.textContent = e.target.value;
+        calculatePrice();
+      });
 
-      // おすすめ商品
-      const recommendationsEl = document.getElementById('recommendations');
-      setTimeout(() => {
-        if (recommendationsEl) {
-          recommendationsEl.innerHTML = recommendations.map(product => `
-            <div class="recommendation-card">
-              <h4>${product.name}</h4>
-              <div class="recommendation-price">¥${product.price.toLocaleString()}</div>
-            </div>
-          `).join('');
-        }
-      }, 1000);
+      discountSlider.addEventListener('input', (e) => {
+        discountDisplay.textContent = e.target.value;
+        calculatePrice();
+      });
 
-      // 複数の状態更新
-      for (let i = 0; i < 10; i++) {
-        setTimeout(() => {
-          viewCount++;
-          const viewCountEl = document.getElementById('view-count');
-          if (viewCountEl) viewCountEl.textContent = viewCount;
-        }, i * 100);
-      }
-
-      console.log('Astro: 最小限のJavaScript読み込み完了 - インタラクティブ機能のみ！');
+      // 初期計算
+      calculatePrice();
     </script>
   </body>
 </html>
