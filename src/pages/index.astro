@@ -1,36 +1,63 @@
 ---
 const products = [
-  { id: 1, name: 'Premium Laptop', price: 1299, category: 'Electronics', image: 'https://picsum.photos/seed/laptop/400/300' },
-  { id: 2, name: 'Wireless Headphones', price: 299, category: 'Electronics', image: 'https://picsum.photos/seed/headphones/400/300' },
-  { id: 3, name: 'Smart Watch', price: 399, category: 'Wearables', image: 'https://picsum.photos/seed/watch/400/300' },
-  { id: 4, name: 'Mechanical Keyboard', price: 159, category: 'Accessories', image: 'https://picsum.photos/seed/keyboard/400/300' },
-  { id: 5, name: '4K Monitor', price: 699, category: 'Electronics', image: 'https://picsum.photos/seed/monitor/400/300' },
-  { id: 6, name: 'Ergonomic Mouse', price: 79, category: 'Accessories', image: 'https://picsum.photos/seed/mouse/400/300' },
-  { id: 7, name: 'USB-C Hub', price: 49, category: 'Accessories', image: 'https://picsum.photos/seed/hub/400/300' },
-  { id: 8, name: 'Webcam HD', price: 129, category: 'Electronics', image: 'https://picsum.photos/seed/webcam/400/300' },
-  { id: 9, name: 'Desk Lamp', price: 59, category: 'Furniture', image: 'https://picsum.photos/seed/lamp/400/300' },
-  { id: 10, name: 'Office Chair', price: 449, category: 'Furniture', image: 'https://picsum.photos/seed/chair/400/300' },
-  { id: 11, name: 'Standing Desk', price: 799, category: 'Furniture', image: 'https://picsum.photos/seed/desk/400/300' },
-  { id: 12, name: 'Tablet Pro', price: 899, category: 'Electronics', image: 'https://picsum.photos/seed/tablet/400/300' },
+  { id: 1, name: 'プレミアムノートPC', price: 149800, category: '電子機器', image: 'https://picsum.photos/seed/laptop/400/300' },
+  { id: 2, name: 'ワイヤレスヘッドホン', price: 32800, category: '電子機器', image: 'https://picsum.photos/seed/headphones/400/300' },
+  { id: 3, name: 'スマートウォッチ', price: 42800, category: 'ウェアラブル', image: 'https://picsum.photos/seed/watch/400/300' },
+  { id: 4, name: 'メカニカルキーボード', price: 17800, category: 'アクセサリ', image: 'https://picsum.photos/seed/keyboard/400/300' },
+  { id: 5, name: '4Kモニター', price: 78800, category: '電子機器', image: 'https://picsum.photos/seed/monitor/400/300' },
+  { id: 6, name: 'エルゴノミクスマウス', price: 8800, category: 'アクセサリ', image: 'https://picsum.photos/seed/mouse/400/300' },
+  { id: 7, name: 'USB-Cハブ', price: 5800, category: 'アクセサリ', image: 'https://picsum.photos/seed/hub/400/300' },
+  { id: 8, name: 'Webカメラ HD', price: 14800, category: '電子機器', image: 'https://picsum.photos/seed/webcam/400/300' },
+  { id: 9, name: 'デスクライト', price: 6800, category: '家具', image: 'https://picsum.photos/seed/lamp/400/300' },
+  { id: 10, name: 'オフィスチェア', price: 49800, category: '家具', image: 'https://picsum.photos/seed/chair/400/300' },
+  { id: 11, name: 'スタンディングデスク', price: 88800, category: '家具', image: 'https://picsum.photos/seed/desk/400/300' },
+  { id: 12, name: 'タブレット Pro', price: 98800, category: '電子機器', image: 'https://picsum.photos/seed/tablet/400/300' },
 ];
 
 const testimonials = [
-  { id: 1, name: 'Sarah Johnson', role: 'Software Engineer', content: 'This is the best tech store I have ever used. Fast shipping and great quality!', rating: 5 },
-  { id: 2, name: 'Michael Chen', role: 'Designer', content: 'Amazing products and excellent customer service. Highly recommended!', rating: 5 },
-  { id: 3, name: 'Emily Rodriguez', role: 'Product Manager', content: 'The quality of products exceeded my expectations. Will definitely buy again!', rating: 5 },
-  { id: 4, name: 'David Kim', role: 'Developer', content: 'Great selection and competitive prices. My go-to store for tech gear.', rating: 4 },
+  { id: 1, name: '佐藤太郎', role: 'ソフトウェアエンジニア', content: 'これまで利用したテックストアの中で最高です。配送が早く、品質も素晴らしい！', rating: 5 },
+  { id: 2, name: '田中花子', role: 'デザイナー', content: '素晴らしい製品と優れたカスタマーサービス。強くお勧めします！', rating: 5 },
+  { id: 3, name: '鈴木一郎', role: 'プロダクトマネージャー', content: '製品の品質が期待を超えていました。また購入します！', rating: 5 },
+  { id: 4, name: '山田次郎', role: '開発者', content: '素晴らしい品揃えと競争力のある価格。テック機器を買うならここです。', rating: 4 },
 ];
 
-const categories = ['All', ...Array.from(new Set(products.map(p => p.category)))];
+const categories = ['すべて', ...Array.from(new Set(products.map(p => p.category)))];
+
+// 統計データ
+const stats = [
+  { value: '10k+', label: '満足したお客様' },
+  { value: '500+', label: '商品数' },
+  { value: '99%', label: '満足度' },
+  { value: '24/7', label: 'サポート' },
+];
+
+const activities = [
+  '山田さんがプレミアムノートPCを購入',
+  '佐藤さんがスマートウォッチをカートに追加',
+  '田中さんがワイヤレスヘッドホンをレビュー',
+  '鈴木さんがスタンディングデスクを購入',
+  '高橋さんが4Kモニターを閲覧',
+  '伊藤さんがメカニカルキーボードを追加',
+  '渡辺さんがWebカメラ HDを購入',
+  '中村さんが電子機器を閲覧中',
+  '小林さんがオフィスチェアを追加',
+  '加藤さんがタブレット Proを購入'
+];
+
+const recommendations = [
+  { id: 1, name: 'プレミアムノートPC', price: 149800 },
+  { id: 2, name: 'ワイヤレスヘッドホン', price: 32800 },
+  { id: 3, name: 'スマートウォッチ', price: 42800 },
+];
 ---
 
-<html lang="en">
+<html lang="ja">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
-    <title>Astro SSG - Tech Store</title>
+    <title>Astro SSG - テックストア</title>
     <style>
       * {
         margin: 0;
@@ -39,7 +66,7 @@ const categories = ['All', ...Array.from(new Set(products.map(p => p.category)))
       }
 
       body {
-        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Kaku Gothic ProN', 'ヒラギノ角ゴ ProN W3', Meiryo, sans-serif;
         line-height: 1.6;
         color: #333;
         background: #f5f5f5;
@@ -70,6 +97,8 @@ const categories = ['All', ...Array.from(new Set(products.map(p => p.category)))
         display: flex;
         justify-content: space-between;
         align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
       }
 
       h1 {
@@ -256,7 +285,7 @@ const categories = ['All', ...Array.from(new Set(products.map(p => p.category)))
         display: inline-block;
         background: rgba(255,255,255,0.2);
         padding: 0.5rem 1rem;
-        borderRadius: 20px;
+        border-radius: 20px;
         font-size: 0.9rem;
         margin-top: 0.5rem;
       }
@@ -332,6 +361,123 @@ const categories = ['All', ...Array.from(new Set(products.map(p => p.category)))
         font-size: 1.2rem;
         color: #666;
       }
+
+      .live-clock {
+        background: rgba(255,255,255,0.2);
+        padding: 1rem;
+        border-radius: 10px;
+        font-size: 0.9rem;
+        text-align: center;
+      }
+
+      .clock-time {
+        font-weight: bold;
+      }
+
+      .clock-offset {
+        font-size: 0.7rem;
+        opacity: 0.7;
+        margin-top: 0.25rem;
+      }
+
+      .realtime-section {
+        background: #f5f5f5;
+        padding: 3rem 0;
+      }
+
+      .realtime-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .activity-feed, .chart-container, .price-calculator {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      }
+
+      .activity-item {
+        padding: 0.5rem;
+        background: #f9f9f9;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .chart {
+        display: flex;
+        align-items: flex-end;
+        gap: 0.5rem;
+        height: 200px;
+        margin-top: 1rem;
+      }
+
+      .chart-bar {
+        flex: 1;
+        background: #667eea;
+        transition: height 0.3s ease;
+        border-radius: 4px 4px 0 0;
+      }
+
+      .price-calculator h3,
+      .activity-feed h3,
+      .chart-container h3 {
+        color: #667eea;
+        margin-bottom: 1rem;
+      }
+
+      .calculator-controls {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .calculator-controls input[type="range"] {
+        width: 100%;
+      }
+
+      .calculator-total {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #667eea;
+        margin-top: 1rem;
+      }
+
+      .recommendations {
+        margin-top: 2rem;
+      }
+
+      .recommendations h3 {
+        color: #667eea;
+        margin-bottom: 1rem;
+      }
+
+      .recommendations-grid {
+        display: flex;
+        gap: 1rem;
+        overflow-x: auto;
+      }
+
+      .recommendation-card {
+        min-width: 200px;
+        padding: 1rem;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+
+      .recommendation-card h4 {
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+
+      .recommendation-price {
+        color: #667eea;
+        font-size: 1.2rem;
+      }
     </style>
   </head>
   <body>
@@ -339,13 +485,19 @@ const categories = ['All', ...Array.from(new Set(products.map(p => p.category)))
       <div class="container">
         <div class="header-content">
           <div>
-            <h1>Tech Store</h1>
-            <p class="subtitle">Premium quality products for developers and designers</p>
-            <span class="framework-badge">Built with Astro SSG</span>
+            <h1>テックストア</h1>
+            <p class="subtitle">開発者とデザイナーのための高品質製品</p>
+            <span class="framework-badge">Astro SSGで構築</span>
           </div>
-          <div class="cart-badge">
-            <div class="cart-count" id="cart-count">0</div>
-            <div class="cart-label">Cart Items</div>
+          <div style="display: flex; gap: 1rem; align-items: center;">
+            <div class="live-clock" id="live-clock">
+              <div class="clock-time" id="clock-time">00:00:00</div>
+              <div class="clock-offset" id="clock-offset">+0ms</div>
+            </div>
+            <div class="cart-badge">
+              <div class="cart-count" id="cart-count">0</div>
+              <div class="cart-label">カート</div>
+            </div>
           </div>
         </div>
       </div>
@@ -353,13 +505,13 @@ const categories = ['All', ...Array.from(new Set(products.map(p => p.category)))
 
     <section class="hero">
       <div class="container">
-        <h2>Zero JavaScript by Default</h2>
+        <h2>デフォルトでJavaScriptゼロ</h2>
         <p>
-          This page is built with Astro. Only essential JavaScript for interactivity is loaded.
-          Compare this with the Next.js version in the Network tab!
+          このページはAstroで構築されています。インタラクティブな部分のみ最小限のJavaScriptを読み込みます。
+          Next.jsバージョンとNetworkタブで比較してください！
         </p>
         <div class="info-badge" style="margin-top: 1rem;">
-          Page views: <span id="view-count">1</span> | Cart: <span id="cart-items">0</span> items
+          ページビュー: <span id="view-count">1</span> | カート: <span id="cart-items">0</span> 点
         </div>
       </div>
     </section>
@@ -367,36 +519,26 @@ const categories = ['All', ...Array.from(new Set(products.map(p => p.category)))
     <section class="stats">
       <div class="container">
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
-          <div class="stat-item">
-            <h3 id="stat-customers">10k+</h3>
-            <p>Happy Customers</p>
-          </div>
-          <div class="stat-item">
-            <h3 id="stat-products">500+</h3>
-            <p>Products</p>
-          </div>
-          <div class="stat-item">
-            <h3 id="stat-satisfaction">99%</h3>
-            <p>Satisfaction Rate</p>
-          </div>
-          <div class="stat-item">
-            <h3>24/7</h3>
-            <p>Support</p>
-          </div>
+          {stats.map(stat => (
+            <div class="stat-item">
+              <h3 class="stat-value" data-target={stat.value}>{stat.value}</h3>
+              <p>{stat.label}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <h2 class="section-title">Featured Products</h2>
+        <h2 class="section-title">おすすめ商品</h2>
 
         <div class="filter-section">
           <input
             type="text"
             id="search-input"
             class="search-input"
-            placeholder="Search products..."
+            placeholder="商品を検索..."
           />
           <div class="category-filters">
             {categories.map((cat, index) => (
@@ -417,27 +559,65 @@ const categories = ['All', ...Array.from(new Set(products.map(p => p.category)))
               <div class="product-info">
                 <div class="product-category">{product.category}</div>
                 <h3 class="product-name">{product.name}</h3>
-                <div class="product-price">${product.price}</div>
+                <div class="product-price">¥{product.price.toLocaleString()}</div>
                 <button class="add-to-cart-btn" data-product-id={product.id}>
-                  Add to Cart
+                  カートに追加
                 </button>
               </div>
             </div>
           ))}
         </div>
         <div class="no-results hidden" id="no-results">
-          No products found matching your criteria.
+          条件に一致する商品が見つかりません。
+        </div>
+      </div>
+    </section>
+
+    <section class="realtime-section">
+      <div class="container">
+        <h2 class="section-title">リアルタイム機能（重いJavaScript）</h2>
+        <div class="realtime-grid">
+          <div class="activity-feed">
+            <h3>ライブアクティビティ</h3>
+            <div id="activity-list"></div>
+          </div>
+          <div>
+            <div class="chart-container">
+              <h3>売上チャート（ライブ）</h3>
+              <div class="chart" id="chart"></div>
+            </div>
+            <div class="price-calculator">
+              <h3>価格計算機</h3>
+              <div class="calculator-controls">
+                <div>
+                  <label>数量: <span id="quantity-display">1</span></label>
+                  <input type="range" id="quantity" min="1" max="10" value="1" />
+                </div>
+                <div>
+                  <label>割引 (%): <span id="discount-display">0</span></label>
+                  <input type="range" id="discount" min="0" max="50" value="0" />
+                </div>
+              </div>
+              <div class="calculator-total">
+                合計: ¥<span id="total-price">149,800</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="recommendations">
+          <h3>あなたへのおすすめ</h3>
+          <div class="recommendations-grid" id="recommendations"></div>
         </div>
       </div>
     </section>
 
     <section class="testimonials">
       <div class="container">
-        <h2 class="section-title">What Our Customers Say</h2>
+        <h2 class="section-title">お客様の声</h2>
         <div class="testimonials-grid">
           {testimonials.map(testimonial => (
             <div class="testimonial-card">
-              <div class="testimonial-content">"{testimonial.content}"</div>
+              <div class="testimonial-content">「{testimonial.content}」</div>
               <div class="testimonial-author">{testimonial.name}</div>
               <div class="testimonial-role">{testimonial.role}</div>
               <div class="rating">{'★'.repeat(testimonial.rating)}</div>
@@ -449,18 +629,83 @@ const categories = ['All', ...Array.from(new Set(products.map(p => p.category)))
 
     <footer>
       <div class="container">
-        <p>&copy; 2025 Tech Store. Built with Astro for SSG Performance Comparison.</p>
-        <p style="margin-top: 0.5rem; opacity: 0.8;">Check Network tab: Minimal JavaScript with Island Architecture!</p>
+        <p>&copy; 2025 テックストア. SSGパフォーマンス比較のためAstroで構築</p>
+        <p style="margin-top: 0.5rem; opacity: 0.8;">Networkタブを確認: Island Architectureによる最小限のJavaScript！</p>
+        <p style="margin-top: 0.5rem; opacity: 0.6; font-size: 0.85rem;" id="footer-stats"></p>
       </div>
     </footer>
 
-    <script>
-      // Minimal client-side JavaScript - only what's needed for interactivity
-      let cartItems = new Set();
-      let selectedCategory = 'All';
-      let searchQuery = '';
+    <script define:vars={{ activities, recommendations }}>
+      // 重い初期化処理（Next.jsと同じ）
+      const startTime = Date.now();
+      let moduleLoadSum = 0;
+      for (let i = 0; i < 30000000; i++) {
+        moduleLoadSum += Math.sqrt(i);
+      }
+      const moduleLoadTime = Date.now() - startTime;
+      console.log('Module initialization took:', moduleLoadTime, 'ms');
 
-      // Scroll header effect
+      // レンダリング時の重い処理
+      let renderSum = 0;
+      for (let i = 0; i < 50000000; i++) {
+        renderSum += Math.sqrt(i);
+      }
+
+      // データ処理
+      const largeArray = Array.from({ length: 100000 }, (_, i) => i);
+      const processedData = largeArray.map(n => n * 2).filter(n => n % 3 === 0).slice(0, 1000);
+
+      let cartItems = new Set();
+      let selectedCategory = 'すべて';
+      let searchQuery = '';
+      let viewCount = 1;
+
+      // フッターに統計を表示
+      const footerStats = document.getElementById('footer-stats');
+      if (footerStats) {
+        footerStats.textContent = `重い初期化: ${renderSum.toFixed(0)} | 処理済みアイテム: ${processedData.length} | ビュー数: ${viewCount}`;
+      }
+
+      // ライブクロック（100msごと更新）
+      const clockTime = document.getElementById('clock-time');
+      const clockOffset = document.getElementById('clock-offset');
+      const clockOffsetValue = Math.floor(moduleLoadSum % 1000);
+
+      setInterval(() => {
+        const now = new Date();
+        if (clockTime) clockTime.textContent = now.toLocaleTimeString('ja-JP');
+        if (clockOffset) clockOffset.textContent = `+${clockOffsetValue}ms`;
+      }, 100);
+
+      // AnimatedCounter（重い初期化）
+      document.querySelectorAll('.stat-value').forEach(el => {
+        const target = el.dataset.target;
+        if (target && target.match(/\d+/)) {
+          const targetNum = parseInt(target.match(/\d+/)[0]);
+          const label = target.replace(/\d+/, '');
+
+          // 重い計算
+          let sum = 0;
+          for (let i = 0; i < 10000000; i++) {
+            sum += Math.random();
+          }
+          const initialValue = Math.floor(sum % 100);
+
+          let current = initialValue;
+          const increment = (targetNum - initialValue) / 100;
+          const timer = setInterval(() => {
+            current += increment;
+            if (current >= targetNum) {
+              el.textContent = targetNum.toLocaleString() + label;
+              clearInterval(timer);
+            } else {
+              el.textContent = Math.floor(current).toLocaleString() + label;
+            }
+          }, 20);
+        }
+      });
+
+      // スクロール効果
       const header = document.getElementById('header');
       window.addEventListener('scroll', () => {
         if (window.scrollY > 50) {
@@ -470,14 +715,14 @@ const categories = ['All', ...Array.from(new Set(products.map(p => p.category)))
         }
       });
 
-      // Add to cart functionality
+      // カートに追加
       document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
         btn.addEventListener('click', (e) => {
-          const target = e.target as HTMLButtonElement;
+          const target = e.target;
           const productId = target.dataset.productId;
           if (productId) {
             cartItems.add(productId);
-            target.textContent = '✓ Added';
+            target.textContent = '✓ 追加済み';
             target.classList.add('added');
             updateCartCount();
           }
@@ -491,21 +736,21 @@ const categories = ['All', ...Array.from(new Set(products.map(p => p.category)))
         if (itemsEl) itemsEl.textContent = cartItems.size.toString();
       }
 
-      // Category filter
+      // カテゴリーフィルター
       document.querySelectorAll('.category-btn').forEach(btn => {
         btn.addEventListener('click', (e) => {
-          const target = e.target as HTMLButtonElement;
+          const target = e.target;
           document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
           target.classList.add('active');
-          selectedCategory = target.dataset.category || 'All';
+          selectedCategory = target.dataset.category || 'すべて';
           filterProducts();
         });
       });
 
-      // Search functionality
-      const searchInput = document.getElementById('search-input') as HTMLInputElement;
+      // 検索機能
+      const searchInput = document.getElementById('search-input');
       searchInput?.addEventListener('input', (e) => {
-        searchQuery = (e.target as HTMLInputElement).value.toLowerCase();
+        searchQuery = e.target.value.toLowerCase();
         filterProducts();
       });
 
@@ -514,16 +759,16 @@ const categories = ['All', ...Array.from(new Set(products.map(p => p.category)))
         let visibleCount = 0;
 
         cards.forEach(card => {
-          const cardCategory = (card as HTMLElement).dataset.category;
-          const cardName = (card as HTMLElement).dataset.name || '';
-          const matchesCategory = selectedCategory === 'All' || cardCategory === selectedCategory;
+          const cardCategory = card.dataset.category;
+          const cardName = card.dataset.name || '';
+          const matchesCategory = selectedCategory === 'すべて' || cardCategory === selectedCategory;
           const matchesSearch = cardName.includes(searchQuery);
 
           if (matchesCategory && matchesSearch) {
-            (card as HTMLElement).classList.remove('hidden');
+            card.classList.remove('hidden');
             visibleCount++;
           } else {
-            (card as HTMLElement).classList.add('hidden');
+            card.classList.add('hidden');
           }
         });
 
@@ -537,13 +782,88 @@ const categories = ['All', ...Array.from(new Set(products.map(p => p.category)))
         }
       }
 
-      // Simple page view counter (just for demo)
-      const viewCount = document.getElementById('view-count');
-      if (viewCount) {
-        viewCount.textContent = '1';
+      // ライブアクティビティフィード
+      const activityList = document.getElementById('activity-list');
+      let currentActivities = [];
+
+      function addActivity() {
+        const randomActivity = activities[Math.floor(Math.random() * activities.length)];
+        currentActivities = [randomActivity, ...currentActivities.slice(0, 4)];
+        if (activityList) {
+          activityList.innerHTML = currentActivities.map((activity, index) =>
+            `<div class="activity-item" style="opacity: ${1 - (index * 0.2)}">${activity}</div>`
+          ).join('');
+        }
+      }
+      addActivity();
+      setInterval(addActivity, 2000);
+
+      // インタラクティブチャート
+      const chart = document.getElementById('chart');
+      let chartData = [10, 20, 30, 40, 50];
+
+      function updateChart() {
+        chartData = [...chartData.slice(1), Math.floor(Math.random() * 100)];
+        const max = Math.max(...chartData);
+        if (chart) {
+          chart.innerHTML = chartData.map(value =>
+            `<div class="chart-bar" style="height: ${(value / max) * 100}%"></div>`
+          ).join('');
+        }
+      }
+      updateChart();
+      setInterval(updateChart, 1000);
+
+      // 価格計算機
+      const quantityInput = document.getElementById('quantity');
+      const discountInput = document.getElementById('discount');
+      const quantityDisplay = document.getElementById('quantity-display');
+      const discountDisplay = document.getElementById('discount-display');
+      const totalPrice = document.getElementById('total-price');
+      const basePrice = 149800;
+
+      function calculateTotal() {
+        const quantity = parseInt(quantityInput?.value || '1');
+        const discount = parseInt(discountInput?.value || '0');
+
+        // 意図的に重い計算
+        let total = basePrice * quantity;
+        for (let i = 0; i < 10000; i++) {
+          total = total * 1.0001 / 1.0001;
+        }
+        total = total * (1 - discount / 100);
+
+        if (quantityDisplay) quantityDisplay.textContent = quantity;
+        if (discountDisplay) discountDisplay.textContent = discount;
+        if (totalPrice) totalPrice.textContent = Math.floor(total).toLocaleString();
       }
 
-      console.log('Astro: Minimal JavaScript loaded - only for interactive features!');
+      quantityInput?.addEventListener('input', calculateTotal);
+      discountInput?.addEventListener('input', calculateTotal);
+
+      // おすすめ商品
+      const recommendationsEl = document.getElementById('recommendations');
+      setTimeout(() => {
+        if (recommendationsEl) {
+          recommendationsEl.innerHTML = recommendations.map(product => `
+            <div class="recommendation-card">
+              <h4>${product.name}</h4>
+              <div class="recommendation-price">¥${product.price.toLocaleString()}</div>
+            </div>
+          `).join('');
+        }
+      }, 1000);
+
+      // 複数の状態更新
+      for (let i = 0; i < 10; i++) {
+        setTimeout(() => {
+          viewCount++;
+          const viewCountEl = document.getElementById('view-count');
+          if (viewCountEl) viewCountEl.textContent = viewCount;
+        }, i * 100);
+      }
+
+      console.log('Astro: 最小限のJavaScript読み込み完了 - インタラクティブ機能のみ！');
     </script>
   </body>
 </html>
