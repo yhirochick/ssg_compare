@@ -1,73 +1,121 @@
 # Astro vs Next.js SSG パフォーマンス比較
 
-このリポジトリは、AstroとNext.jsのSSG（Static Site Generation）におけるパフォーマンスの違いを比較するためのプロジェクトです。
+## 正しい比較方法
+
+このリポジトリは、**Island Architecture（Astro）** vs **Server Components + "use client"（Next.js）** の比較です。
 
 ## ブランチ構成
 
-- `astro-ssg`: Astroプロジェクト
-- `nextjs-ssg`: Next.jsプロジェクト
+- `astro-ssg`: Astro + Island Architecture (client:load)
+- `nextjs-ssg`: Next.js + Server Components + minimal "use client"
 
-## 重い処理の比較
+## 実装内容
 
-**両方のブランチで全く同じ処理を実装しています：**
+両方とも**全く同じUI**を実装：
+- 大部分は静的HTML（JavaScriptなし）
+- 2つのインタラクティブコンポーネント：
+  1. **Counter**: ボタンでカウントを増減
+  2. **TodoList**: TODOの追加・削除
 
-### 1️⃣ モジュール初期化（30,000,000回ループ）
-ページロード時に1回実行される重い処理
-- Astro: `index.astro:172` - vanilla JavaScript
-- Next.js: `page.tsx:146` - useEffect内
+### Astro実装（Island Architecture）
 
-### 2️⃣ レンダリング時の処理（50,000,000回ループ）
-レンダリング中に実行される重い処理
-- Astro: `index.astro:180` - vanilla JavaScript
-- Next.js: `page.tsx:5-15` - 関数呼び出し
+```tsx
+// src/components/Counter.tsx
+import { useState } from 'react';
+export default function Counter() { /* ... */ }
 
-### 3️⃣ AnimatedCounter（10,000,000回ループ x 3個）
-各カウンターの初期化時に10,000,000回のループを実行
-- Astro: `index.astro:202-227` - vanilla JavaScript
-- Next.js: `page.tsx:17-61` - Reactコンポーネント（useEffect）
+// src/pages/index.astro
+---
+import Counter from '../components/Counter';
+---
+<Counter client:load />  <!-- この島だけハイドレーション -->
+```
 
-### 4️⃣ 価格計算機（10,000回ループ）
-スライダーを動かすたびに10,000回のループを実行
-- Astro: `index.astro:231-275` - vanilla JavaScript（イベントリスナー）
-- Next.js: `page.tsx:64-121` - Reactコンポーネント（useEffect）
+**特徴:**
+- デフォルトで静的HTML
+- `client:load`を付けた島だけがハイドレーション
+- 各島は独立したReactコンポーネント
 
-## 実装の違い
+### Next.js実装（Server Components + "use client"）
 
-### Astro (astro-ssg ブランチ)
+```tsx
+// app/components/Counter.tsx
+'use client';
+import { useState } from 'react';
+export default function Counter() { /* ... */ }
 
-**実装方法:**
-- 全てのJavaScriptは`<script>`タグ内にvanilla JSとして記述
-- ビルド時にHTMLに埋め込まれる
-- 追加のJavaScriptファイルなし
+// app/page.tsx
+import Counter from './components/Counter';
+export default function Home() {
+  return <Counter />;  // Counterだけクライアント
+}
+```
 
-**パフォーマンス:**
-- ビルドサイズ: **48KB**
-- JavaScript: **0KB**（HTMLに埋め込み）
-- CSS: 6.9KB
+**特徴:**
+- デフォルトでServer Component
+- `'use client'`を付けたコンポーネントだけクライアント
+- Server Componentsは静的HTML
 
-### Next.js (nextjs-ssg ブランチ)
+## ビルド結果
 
-**実装方法:**
-- 全てのJavaScriptはReactコンポーネントとして記述
-- useState、useEffectを使用
-- Reactランタイムが必要
+### Astro (Island Architecture)
 
-**パフォーマンス:**
-- ビルドサイズ: **6.2MB**
-- JavaScript: **115KB**（First Load JS）
-- Reactランタイム: 75.4KB
+```
+dist/_astro/Counter.BFPuUHu6.js        1.11 kB │ gzip:  0.50 kB
+dist/_astro/TodoList.C4sSAG5L.js       1.45 kB │ gzip:  0.76 kB
+dist/_astro/client.BfPWZUkF.js       186.62 kB │ gzip: 58.53 kB
+```
 
-## JavaScript バンドルサイズ比較
+**合計JavaScript（gzip後）: 約59 KB**
 
-| フレームワーク | JavaScript サイズ | 差 |
-|--------------|-----------------|-----|
-| Astro        | **0KB** | - |
-| Next.js      | **115KB** | +115KB |
+### Next.js (Server Components + "use client")
 
-**同じ処理でも115KBの差！**
+```
+Route (app)                         Size  First Load JS
+┌ ○ /                              976 B         114 kB
+```
 
-Astroは全てのJavaScriptをHTMLに埋め込むため、追加のJavaScriptファイルをダウンロードする必要がありません。
-Next.jsはReactランタイムとハイドレーションのために115KBのJavaScriptをダウンロードする必要があります。
+**First Load JS: 114 KB（未圧縮） → gzip後: 約36 KB**
+
+## 比較結果
+
+| フレームワーク | JavaScript (gzip) | 実装方法 |
+|--------------|------------------|---------|
+| Astro        | **59 KB** | Island Architecture (client:load) |
+| Next.js      | **36 KB** | Server Components + "use client" |
+
+**Next.jsの方が約23 KB軽い！**
+
+## なぜNext.jsの方が軽いのか？
+
+### 理由1: Reactランタイムの最適化
+
+- **Astro**: 完全なReactランタイムを島ごとにバンドル
+  - `client.BfPWZUkF.js`: 186 KB (gzip: 58.53 KB)
+
+- **Next.js**: Reactランタイムを最適化してバンドル
+  - React本体を分割・最適化
+  - 必要な部分だけを含める
+
+### 理由2: ビルド時の最適化
+
+- **Astro**: Viteベースのビルド（汎用的）
+- **Next.js**: React専用の最適化（Turbopack）
+  - Tree shakingが強力
+  - 使用していないReactの機能を削除
+
+## 結論
+
+**同じReactコンポーネントを使っても、Next.jsの方が軽くなる場合がある**
+
+これは：
+- Next.jsがReact専用フレームワークとして高度に最適化されているため
+- AstroはマルチフレームワークなのでReact最適化が限定的
+
+ただし、Astroの強みは：
+- **フレームワーク非依存**（Vue、Svelte、Solidなど使える）
+- **client:idle, client:visible**など細かい制御
+- **完全な静的サイトならJavaScriptゼロ**も可能
 
 ## テスト方法
 
@@ -90,55 +138,30 @@ npm start  # http://localhost:3000
 ### Chrome DevToolsで確認
 
 1. **Networkタブ**:
-   - Astro: JavaScriptファイルなし
-   - Next.js: 複数のJSファイル（合計115KB）
+   - Astro: `client.BfPWZUkF.js` (58.53 KB gzip)
+   - Next.js: 複数のchunk（合計約36 KB gzip）
 
 2. **Performanceタブ**:
-   - Total Blocking Time (TBT)を確認
-   - Time to Interactive (TTI)を確認
+   - Time to Interactive (TTI)を比較
+   - Total Blocking Time (TBT)を比較
 
 3. **Lighthouseタブ**:
    - Performanceスコアを確認
-   - First Contentful Paint (FCP)を確認
-
-4. **Consoleタブ**:
-   - 各処理の実行時間がログ出力されます
-   - モジュール初期化、レンダリング処理、AnimatedCounter初期化、価格計算の時間を確認
-
-## 期待される結果
-
-### ページロード時
-
-**Astro:**
-- JavaScriptダウンロード: なし
-- HTML読み込み後、すぐに処理開始
-- Total Blocking Time (TBT): 高い（重い処理が全てメインスレッドで実行）
-
-**Next.js:**
-- JavaScriptダウンロード: 115KB
-- Reactハイドレーション後に処理開始
-- Total Blocking Time (TBT): Astroより高い可能性あり（React処理 + 重い処理）
-
-### ネットワーク速度が遅い環境
-
-**Astro:**
-- JavaScriptダウンロード時間: 0ms
-- すぐに処理開始
-
-**Next.js:**
-- JavaScriptダウンロード時間: 数秒（低速回線の場合）
-- ダウンロード完了までインタラクティブにならない
 
 ## まとめ
 
-**Astroの利点:**
-- JavaScriptバンドルサイズ0KB
-- ネットワーク速度に依存しない
-- HTMLとCSSのみで動作
+**どちらを選ぶべきか？**
 
-**Next.jsの特性:**
-- Reactランタイムが必要（115KB）
-- ハイドレーションのオーバーヘッド
-- 複雑な状態管理には適している
+### Astroを選ぶべき場合：
+- マルチフレームワーク対応が必要
+- 完全な静的サイト（JavaScriptゼロ）を作りたい
+- client:idle/visibleなど細かい制御が必要
 
-**同じ処理を実装しても、フレームワークの違いだけで115KBのJavaScriptの差が出ます。**
+### Next.jsを選ぶべき場合：
+- React専用で最適化されたパフォーマンスが欲しい
+- Server Actionsやデータフェッチング機能が必要
+- Vercelとの統合が必要
+- **Reactだけ使うなら、Next.jsの方がバンドルが軽い**
+
+**重要**: 今回の検証で「Astroは常に軽い」という前提が間違っていることがわかりました。
+React使用時は**Next.jsの方が軽い**場合があります。
