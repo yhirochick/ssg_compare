@@ -20,6 +20,8 @@ const testimonials = [
   { id: 3, name: 'Emily Rodriguez', role: 'Product Manager', content: 'The quality of products exceeded my expectations. Will definitely buy again!', rating: 5 },
   { id: 4, name: 'David Kim', role: 'Developer', content: 'Great selection and competitive prices. My go-to store for tech gear.', rating: 4 },
 ];
+
+const categories = ['All', ...Array.from(new Set(products.map(p => p.category)))];
 ---
 
 <html lang="en">
@@ -48,12 +50,26 @@ const testimonials = [
         color: white;
         padding: 2rem 0;
         box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        transition: box-shadow 0.3s ease;
+      }
+
+      header.scrolled {
+        box-shadow: 0 4px 20px rgba(0,0,0,0.2);
       }
 
       .container {
         max-width: 1200px;
         margin: 0 auto;
         padding: 0 20px;
+      }
+
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
       }
 
       h1 {
@@ -145,6 +161,28 @@ const testimonials = [
         font-size: 1.5rem;
         font-weight: 700;
         color: #667eea;
+        margin-bottom: 1rem;
+      }
+
+      .add-to-cart-btn {
+        width: 100%;
+        padding: 0.75rem;
+        background: #667eea;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: background 0.3s ease;
+      }
+
+      .add-to-cart-btn:hover {
+        background: #5568d3;
+      }
+
+      .add-to-cart-btn.added {
+        background: #48bb78;
       }
 
       .testimonials {
@@ -218,18 +256,98 @@ const testimonials = [
         display: inline-block;
         background: rgba(255,255,255,0.2);
         padding: 0.5rem 1rem;
-        border-radius: 20px;
+        borderRadius: 20px;
         font-size: 0.9rem;
         margin-top: 0.5rem;
+      }
+
+      .cart-badge {
+        background: rgba(255,255,255,0.2);
+        padding: 1rem;
+        border-radius: 10px;
+        text-align: center;
+      }
+
+      .cart-count {
+        font-size: 1.5rem;
+        font-weight: bold;
+      }
+
+      .cart-label {
+        font-size: 0.9rem;
+      }
+
+      .filter-section {
+        margin-bottom: 2rem;
+      }
+
+      .search-input {
+        width: 100%;
+        padding: 1rem;
+        font-size: 1rem;
+        border-radius: 8px;
+        border: 2px solid #ddd;
+        margin-bottom: 1rem;
+      }
+
+      .category-filters {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .category-btn {
+        padding: 0.75rem 1.5rem;
+        background: white;
+        color: #667eea;
+        border: 2px solid #667eea;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .category-btn.active {
+        background: #667eea;
+        color: white;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      .info-badge {
+        display: inline-block;
+        background: #f0f0f0;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        color: #666;
+      }
+
+      .no-results {
+        text-align: center;
+        padding: 3rem;
+        font-size: 1.2rem;
+        color: #666;
       }
     </style>
   </head>
   <body>
-    <header>
+    <header id="header">
       <div class="container">
-        <h1>Tech Store</h1>
-        <p class="subtitle">Premium quality products for developers and designers</p>
-        <span class="framework-badge">Built with Astro SSG</span>
+        <div class="header-content">
+          <div>
+            <h1>Tech Store</h1>
+            <p class="subtitle">Premium quality products for developers and designers</p>
+            <span class="framework-badge">Built with Astro SSG</span>
+          </div>
+          <div class="cart-badge">
+            <div class="cart-count" id="cart-count">0</div>
+            <div class="cart-label">Cart Items</div>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -237,9 +355,12 @@ const testimonials = [
       <div class="container">
         <h2>Zero JavaScript by Default</h2>
         <p>
-          This page is built with Astro and ships minimal JavaScript to the browser.
-          Experience lightning-fast page loads and optimal performance.
+          This page is built with Astro. Only essential JavaScript for interactivity is loaded.
+          Compare this with the Next.js version in the Network tab!
         </p>
+        <div class="info-badge" style="margin-top: 1rem;">
+          Page views: <span id="view-count">1</span> | Cart: <span id="cart-items">0</span> items
+        </div>
       </div>
     </section>
 
@@ -247,15 +368,15 @@ const testimonials = [
       <div class="container">
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
           <div class="stat-item">
-            <h3>10k+</h3>
+            <h3 id="stat-customers">10k+</h3>
             <p>Happy Customers</p>
           </div>
           <div class="stat-item">
-            <h3>500+</h3>
+            <h3 id="stat-products">500+</h3>
             <p>Products</p>
           </div>
           <div class="stat-item">
-            <h3>99%</h3>
+            <h3 id="stat-satisfaction">99%</h3>
             <p>Satisfaction Rate</p>
           </div>
           <div class="stat-item">
@@ -269,17 +390,43 @@ const testimonials = [
     <section class="section">
       <div class="container">
         <h2 class="section-title">Featured Products</h2>
-        <div class="products-grid">
+
+        <div class="filter-section">
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="Search products..."
+          />
+          <div class="category-filters">
+            {categories.map((cat, index) => (
+              <button
+                class={`category-btn ${index === 0 ? 'active' : ''}`}
+                data-category={cat}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="products-grid" id="products-grid">
           {products.map(product => (
-            <div class="product-card">
+            <div class="product-card" data-category={product.category} data-name={product.name.toLowerCase()}>
               <img src={product.image} alt={product.name} class="product-image" loading="lazy" />
               <div class="product-info">
                 <div class="product-category">{product.category}</div>
                 <h3 class="product-name">{product.name}</h3>
                 <div class="product-price">${product.price}</div>
+                <button class="add-to-cart-btn" data-product-id={product.id}>
+                  Add to Cart
+                </button>
               </div>
             </div>
           ))}
+        </div>
+        <div class="no-results hidden" id="no-results">
+          No products found matching your criteria.
         </div>
       </div>
     </section>
@@ -303,8 +450,100 @@ const testimonials = [
     <footer>
       <div class="container">
         <p>&copy; 2025 Tech Store. Built with Astro for SSG Performance Comparison.</p>
-        <p style="margin-top: 0.5rem; opacity: 0.8;">Check Network tab: Minimal JavaScript loaded!</p>
+        <p style="margin-top: 0.5rem; opacity: 0.8;">Check Network tab: Minimal JavaScript with Island Architecture!</p>
       </div>
     </footer>
+
+    <script>
+      // Minimal client-side JavaScript - only what's needed for interactivity
+      let cartItems = new Set();
+      let selectedCategory = 'All';
+      let searchQuery = '';
+
+      // Scroll header effect
+      const header = document.getElementById('header');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+          header?.classList.add('scrolled');
+        } else {
+          header?.classList.remove('scrolled');
+        }
+      });
+
+      // Add to cart functionality
+      document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const target = e.target as HTMLButtonElement;
+          const productId = target.dataset.productId;
+          if (productId) {
+            cartItems.add(productId);
+            target.textContent = '✓ Added';
+            target.classList.add('added');
+            updateCartCount();
+          }
+        });
+      });
+
+      function updateCartCount() {
+        const countEl = document.getElementById('cart-count');
+        const itemsEl = document.getElementById('cart-items');
+        if (countEl) countEl.textContent = cartItems.size.toString();
+        if (itemsEl) itemsEl.textContent = cartItems.size.toString();
+      }
+
+      // Category filter
+      document.querySelectorAll('.category-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const target = e.target as HTMLButtonElement;
+          document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+          target.classList.add('active');
+          selectedCategory = target.dataset.category || 'All';
+          filterProducts();
+        });
+      });
+
+      // Search functionality
+      const searchInput = document.getElementById('search-input') as HTMLInputElement;
+      searchInput?.addEventListener('input', (e) => {
+        searchQuery = (e.target as HTMLInputElement).value.toLowerCase();
+        filterProducts();
+      });
+
+      function filterProducts() {
+        const cards = document.querySelectorAll('.product-card');
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+          const cardCategory = (card as HTMLElement).dataset.category;
+          const cardName = (card as HTMLElement).dataset.name || '';
+          const matchesCategory = selectedCategory === 'All' || cardCategory === selectedCategory;
+          const matchesSearch = cardName.includes(searchQuery);
+
+          if (matchesCategory && matchesSearch) {
+            (card as HTMLElement).classList.remove('hidden');
+            visibleCount++;
+          } else {
+            (card as HTMLElement).classList.add('hidden');
+          }
+        });
+
+        const noResults = document.getElementById('no-results');
+        if (noResults) {
+          if (visibleCount === 0) {
+            noResults.classList.remove('hidden');
+          } else {
+            noResults.classList.add('hidden');
+          }
+        }
+      }
+
+      // Simple page view counter (just for demo)
+      const viewCount = document.getElementById('view-count');
+      if (viewCount) {
+        viewCount.textContent = '1';
+      }
+
+      console.log('Astro: Minimal JavaScript loaded - only for interactive features!');
+    </script>
   </body>
 </html>
