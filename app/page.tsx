@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { LiveClock, AnimatedCounter, RealtimeActivityFeed, ProductRecommendations, PriceCalculator, InteractiveChart } from './components/HeavyComponent';
 
 const products = [
   { id: 1, name: 'Premium Laptop', price: 1299, category: 'Electronics', image: 'https://picsum.photos/seed/laptop/400/300' },
@@ -119,14 +120,17 @@ export default function Home() {
                 marginTop: '0.5rem'
               }}>Built with Next.js SSG</span>
             </div>
-            <div style={{
-              background: 'rgba(255,255,255,0.2)',
-              padding: '1rem',
-              borderRadius: '10px',
-              textAlign: 'center'
-            }}>
-              <div style={{ fontSize: '1.5rem', fontWeight: 'bold' }}>{cartItems.length}</div>
-              <div style={{ fontSize: '0.9rem' }}>Cart Items</div>
+            <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+              <LiveClock />
+              <div style={{
+                background: 'rgba(255,255,255,0.2)',
+                padding: '1rem',
+                borderRadius: '10px',
+                textAlign: 'center'
+              }}>
+                <div style={{ fontSize: '1.5rem', fontWeight: 'bold' }}>{cartItems.length}</div>
+                <div style={{ fontSize: '0.9rem' }}>Cart Items</div>
+              </div>
             </div>
           </div>
         </div>
@@ -187,12 +191,7 @@ export default function Home() {
           width: '100%'
         }}>
           <div>
-            <h3 style={{
-              fontSize: '3rem',
-              color: '#667eea',
-              marginBottom: '0.5rem',
-              margin: 0
-            }}>{animatedStats.customers}+</h3>
+            <AnimatedCounter target={10000} label="+" />
             <p style={{
               fontSize: '1.1rem',
               color: '#666',
@@ -200,12 +199,7 @@ export default function Home() {
             }}>Happy Customers</p>
           </div>
           <div>
-            <h3 style={{
-              fontSize: '3rem',
-              color: '#667eea',
-              marginBottom: '0.5rem',
-              margin: 0
-            }}>{animatedStats.products}+</h3>
+            <AnimatedCounter target={500} label="+" />
             <p style={{
               fontSize: '1.1rem',
               color: '#666',
@@ -213,12 +207,7 @@ export default function Home() {
             }}>Products</p>
           </div>
           <div>
-            <h3 style={{
-              fontSize: '3rem',
-              color: '#667eea',
-              marginBottom: '0.5rem',
-              margin: 0
-            }}>{animatedStats.satisfaction}%</h3>
+            <AnimatedCounter target={99} label="%" />
             <p style={{
               fontSize: '1.1rem',
               color: '#666',
@@ -380,6 +369,36 @@ export default function Home() {
       </section>
 
       <section style={{
+        background: '#f5f5f5',
+        padding: '3rem 0'
+      }}>
+        <div style={{
+          maxWidth: '1200px',
+          margin: '0 auto',
+          padding: '0 20px'
+        }}>
+          <h2 style={{
+            fontSize: '2rem',
+            marginBottom: '2rem',
+            textAlign: 'center',
+            color: '#333'
+          }}>Real-time Features (Heavy JavaScript)</h2>
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            gap: '2rem'
+          }}>
+            <RealtimeActivityFeed />
+            <div>
+              <InteractiveChart />
+              <PriceCalculator />
+            </div>
+          </div>
+          <ProductRecommendations />
+        </div>
+      </section>
+
+      <section style={{
         background: 'white',
         padding: '3rem 0'
       }}>
@@ -444,7 +463,7 @@ export default function Home() {
           <p>&copy; 2025 Tech Store. Built with Next.js for SSG Performance Comparison.</p>
           <p style={{ marginTop: '0.5rem', opacity: 0.8 }}>
             Check Network tab: React + Next.js JavaScript loaded!
-            Using useState, useEffect, and event handlers.
+            Multiple components with useState, useEffect, intervals, and heavy computations.
           </p>
         </div>
       </footer>
