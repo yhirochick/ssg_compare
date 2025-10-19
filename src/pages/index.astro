@@ -1,4 +1,6 @@
 ---
+import Counter from '../components/Counter';
+import TodoList from '../components/TodoList';
 ---
 
 <html lang="ja">
@@ -7,7 +9,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
-    <title>Astro SSG - 重い処理テスト</title>
+    <title>Astro Island Architecture デモ</title>
     <style>
       * {
         margin: 0;
@@ -20,247 +22,150 @@
         line-height: 1.6;
         color: #333;
         background: #f5f5f5;
-        padding: 2rem;
       }
 
       .container {
-        max-width: 800px;
+        max-width: 1200px;
         margin: 0 auto;
+        padding: 2rem;
+      }
+
+      .header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 3rem 0;
+        margin-bottom: 2rem;
+        border-radius: 8px;
+      }
+
+      .section {
         background: white;
         padding: 2rem;
+        margin-bottom: 2rem;
         border-radius: 8px;
         box-shadow: 0 2px 10px rgba(0,0,0,0.1);
       }
 
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+
+      .info-box {
+        background: #fff3cd;
+        padding: 1rem;
+        border-radius: 8px;
+        border-left: 4px solid #ffc107;
+        margin-top: 2rem;
+      }
+
       h1 {
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+      }
+
+      h2 {
         color: #667eea;
         margin-bottom: 1rem;
       }
 
-      .computation {
+      .static-content {
         background: #f9f9f9;
-        padding: 1.5rem;
-        margin: 1rem 0;
-        border-radius: 8px;
-        border-left: 4px solid #667eea;
-      }
-
-      .computation h3 {
-        color: #667eea;
-        margin-bottom: 0.5rem;
-      }
-
-      .computation .result {
-        font-size: 1.2rem;
-        font-weight: bold;
-        color: #333;
-        margin-top: 0.5rem;
-      }
-
-      .computation .time {
-        color: #666;
-        font-size: 0.9rem;
-      }
-
-      .live-demo {
-        background: #e8f0fe;
         padding: 1rem;
         border-radius: 8px;
-        margin-top: 0.5rem;
-      }
-
-      .counter {
-        font-size: 2rem;
-        color: #667eea;
-        font-weight: bold;
-      }
-
-      input[type="range"] {
-        width: 100%;
-        margin: 0.5rem 0;
+        margin-bottom: 1rem;
       }
     </style>
   </head>
   <body>
-    <div class="container">
-      <h1>Astro SSG - 重い処理テスト</h1>
-      <p style="margin-bottom: 2rem; color: #666;">
-        全てのJavaScriptはvanilla JSとして&lt;script&gt;タグ内に埋め込まれます（追加のJSファイルなし）
-      </p>
-
-      <div class="computation">
-        <h3>1️⃣ モジュール初期化（30,000,000回ループ）</h3>
-        <p>ページロード時に1回実行される重い処理</p>
-        <div class="result">
-          結果: <span id="module-result">計算中...</span>
-        </div>
-        <div class="time">
-          実行時間: <span id="module-time">-</span> ms
-        </div>
-      </div>
-
-      <div class="computation">
-        <h3>2️⃣ レンダリング時の処理（50,000,000回ループ）</h3>
-        <p>レンダリング中に実行される重い処理</p>
-        <div class="result">
-          結果: <span id="render-result">計算中...</span>
-        </div>
-        <div class="time">
-          実行時間: <span id="render-time">-</span> ms
-        </div>
-      </div>
-
-      <div class="computation">
-        <h3>3️⃣ AnimatedCounter（10,000,000回ループ x 3個）</h3>
-        <p>各カウンターの初期化時に10,000,000回のループを実行</p>
-        <div class="live-demo">
-          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; text-align: center;">
-            <div>
-              <div class="counter" id="counter-1">0</div>
-              <div style="font-size: 0.9rem; color: #666;">目標: 10,000</div>
-              <div class="time" id="counter-1-time">-</div>
-            </div>
-            <div>
-              <div class="counter" id="counter-2">0</div>
-              <div style="font-size: 0.9rem; color: #666;">目標: 500</div>
-              <div class="time" id="counter-2-time">-</div>
-            </div>
-            <div>
-              <div class="counter" id="counter-3">0</div>
-              <div style="font-size: 0.9rem; color: #666;">目標: 99</div>
-              <div class="time" id="counter-3-time">-</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="computation">
-        <h3>4️⃣ 価格計算機（10,000回ループ）</h3>
-        <p>スライダーを動かすたびに10,000回のループを実行</p>
-        <div class="live-demo">
-          <div>
-            <label>数量: <span id="quantity-display">1</span></label>
-            <input type="range" id="quantity-slider" min="1" max="10" value="1" />
-          </div>
-          <div>
-            <label>割引 (%): <span id="discount-display">0</span></label>
-            <input type="range" id="discount-slider" min="0" max="50" value="0" />
-          </div>
-          <div class="result" style="margin-top: 1rem;">
-            合計: ¥<span id="price-result">149,800</span>
-          </div>
-          <div class="time">
-            最後の計算時間: <span id="calc-time">-</span> ms
-          </div>
-        </div>
-      </div>
-
-      <div style="margin-top: 2rem; padding: 1rem; background: #fff3cd; border-radius: 8px;">
-        <strong>📊 パフォーマンス情報</strong>
-        <div style="margin-top: 0.5rem; font-size: 0.9rem;">
-          <div>ビルドサイズ: 48KB</div>
-          <div>JavaScript: 0KB（全てHTMLに埋め込み）</div>
-          <div>CSS: 6.9KB</div>
-        </div>
+    <div class="header">
+      <div class="container">
+        <h1>🏝️ Astro Island Architecture</h1>
+        <p style="font-size: 1.2rem; opacity: 0.9;">
+          大部分は静的HTML、必要な部分だけをインタラクティブに
+        </p>
       </div>
     </div>
 
-    <script>
-      // 1️⃣ モジュール初期化（30,000,000回ループ）
-      const moduleStart = Date.now();
-      let moduleSum = 0;
-      for (let i = 0; i < 30000000; i++) {
-        moduleSum += Math.sqrt(i);
-      }
-      const moduleTime = Date.now() - moduleStart;
-      document.getElementById('module-result').textContent = moduleSum.toFixed(2);
-      document.getElementById('module-time').textContent = moduleTime;
-      console.log('モジュール初期化:', moduleTime, 'ms');
+    <div class="container">
+      <!-- 静的セクション（JavaScriptなし） -->
+      <div class="section">
+        <h2>📄 静的コンテンツセクション</h2>
+        <p>このセクションは完全に静的です。JavaScriptは読み込まれません。</p>
+        <div class="static-content">
+          <h3>Astroの特徴</h3>
+          <ul>
+            <li>デフォルトでゼロJavaScript</li>
+            <li>必要な部分だけをハイドレーション（Island Architecture）</li>
+            <li>高速な初期ロード</li>
+            <li>優れたSEO</li>
+          </ul>
+        </div>
+        <div class="static-content">
+          <h3>Island Architectureとは？</h3>
+          <p>
+            ページ全体を静的HTMLとして生成し、インタラクティブな部分だけを
+            「島（Island）」として個別にハイドレーションする設計パターンです。
+          </p>
+        </div>
+      </div>
 
-      // 2️⃣ レンダリング時の処理（50,000,000回ループ）
-      const renderStart = Date.now();
-      let renderSum = 0;
-      for (let i = 0; i < 50000000; i++) {
-        renderSum += Math.sqrt(i);
-      }
-      const renderTime = Date.now() - renderStart;
-      document.getElementById('render-result').textContent = renderSum.toFixed(2);
-      document.getElementById('render-time').textContent = renderTime;
-      console.log('レンダリング処理:', renderTime, 'ms');
+      <!-- インタラクティブセクション（client:loadで部分ハイドレーション） -->
+      <div class="section">
+        <h2>⚡ インタラクティブセクション（Islands）</h2>
+        <p>以下の2つのコンポーネントだけがclient:loadでハイドレーションされます。</p>
 
-      // 3️⃣ AnimatedCounter（10,000,000回ループ x 3個）
-      const counters = [
-        { id: 'counter-1', target: 10000, timeId: 'counter-1-time' },
-        { id: 'counter-2', target: 500, timeId: 'counter-2-time' },
-        { id: 'counter-3', target: 99, timeId: 'counter-3-time' }
-      ];
+        <div class="grid">
+          <!-- Island 1: Counter -->
+          <div>
+            <Counter client:load />
+          </div>
 
-      counters.forEach(counter => {
-        // 重い初期化
-        const initStart = Date.now();
-        let sum = 0;
-        for (let i = 0; i < 10000000; i++) {
-          sum += Math.random();
-        }
-        const initTime = Date.now() - initStart;
-        const initialValue = Math.floor(sum % 100);
+          <!-- Island 2: TodoList -->
+          <div>
+            <TodoList client:load />
+          </div>
+        </div>
+      </div>
 
-        document.getElementById(counter.timeId).textContent = `初期化: ${initTime}ms`;
-        console.log(`${counter.id} 初期化:`, initTime, 'ms');
+      <!-- もう一つの静的セクション -->
+      <div class="section">
+        <h2>📊 パフォーマンス情報</h2>
+        <div class="static-content">
+          <h3>Astro Island Architectureの利点</h3>
+          <ul>
+            <li>✅ 静的部分はJavaScriptゼロ</li>
+            <li>✅ インタラクティブな島だけReactを読み込む</li>
+            <li>✅ 各島は独立してハイドレーション</li>
+            <li>✅ 使用していないフレームワークのランタイムは含まれない</li>
+          </ul>
+        </div>
 
-        // カウントアップアニメーション
-        let current = initialValue;
-        const increment = (counter.target - initialValue) / 100;
-        const timer = setInterval(() => {
-          current += increment;
-          if (current >= counter.target) {
-            document.getElementById(counter.id).textContent = counter.target.toLocaleString();
-            clearInterval(timer);
-          } else {
-            document.getElementById(counter.id).textContent = Math.floor(current).toLocaleString();
-          }
-        }, 20);
-      });
+        <div class="info-box">
+          <strong>📦 バンドルサイズ</strong>
+          <div style="margin-top: 0.5rem; font-size: 0.9rem;">
+            <div>• HTML/CSS: 静的生成</div>
+            <div>• JavaScript: 2つの島（Counter + TodoList）のみ</div>
+            <div>• Reactランタイム: 島で共有（最小限）</div>
+          </div>
+        </div>
+      </div>
 
-      // 4️⃣ 価格計算機（10,000回ループ）
-      const basePrice = 149800;
-      const quantitySlider = document.getElementById('quantity-slider');
-      const discountSlider = document.getElementById('discount-slider');
-      const quantityDisplay = document.getElementById('quantity-display');
-      const discountDisplay = document.getElementById('discount-display');
-      const priceResult = document.getElementById('price-result');
-      const calcTimeDisplay = document.getElementById('calc-time');
-
-      function calculatePrice() {
-        const calcStart = Date.now();
-        const quantity = parseInt(quantitySlider.value);
-        const discount = parseInt(discountSlider.value);
-
-        // 意図的に重い計算
-        let total = basePrice * quantity;
-        for (let i = 0; i < 10000; i++) {
-          total = total * 1.0001 / 1.0001; // 無駄な計算
-        }
-        total = total * (1 - discount / 100);
-
-        const calcTime = Date.now() - calcStart;
-        priceResult.textContent = Math.floor(total).toLocaleString();
-        calcTimeDisplay.textContent = calcTime;
-        console.log('価格計算:', calcTime, 'ms');
-      }
-
-      quantitySlider.addEventListener('input', (e) => {
-        quantityDisplay.textContent = e.target.value;
-        calculatePrice();
-      });
-
-      discountSlider.addEventListener('input', (e) => {
-        discountDisplay.textContent = e.target.value;
-        calculatePrice();
-      });
-
-      // 初期計算
-      calculatePrice();
-    </script>
+      <!-- さらに静的なコンテンツ -->
+      <div class="section">
+        <h2>🎯 使用例</h2>
+        <div class="static-content">
+          <h3>Astro Island Architectureが最適なケース</h3>
+          <ul>
+            <li>ブログやドキュメントサイト（ほぼ静的、検索機能だけインタラクティブ）</li>
+            <li>ランディングページ（コンテンツは静的、フォームだけインタラクティブ）</li>
+            <li>Eコマースサイト（商品詳細は静的、カートだけインタラクティブ）</li>
+            <li>コーポレートサイト（ページは静的、お問い合わせフォームだけインタラクティブ）</li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </body>
 </html>
