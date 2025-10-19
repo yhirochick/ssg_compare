@@ -109,8 +109,14 @@ export function RealtimeActivityFeed() {
   );
 }
 
+interface Product {
+  id: number;
+  name: string;
+  price: number;
+}
+
 export function ProductRecommendations({ currentProductId }: { currentProductId?: number }) {
-  const [recommendations, setRecommendations] = useState<any[]>([]);
+  const [recommendations, setRecommendations] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {

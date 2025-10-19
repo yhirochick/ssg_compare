@@ -30,27 +30,13 @@ export default function Home() {
   const [viewCount, setViewCount] = useState(0);
   const [cartItems, setCartItems] = useState<number[]>([]);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [animatedStats, setAnimatedStats] = useState({ customers: 0, products: 0, satisfaction: 0 });
   const [hoveredProduct, setHoveredProduct] = useState<number | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
 
   // Simulate complex client-side calculations
   useEffect(() => {
-    setViewCount(prev => prev + 1);
-    console.log('Page view tracked:', viewCount);
-  }, []);
-
-  // Animate statistics on mount
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setAnimatedStats(prev => ({
-        customers: prev.customers < 10000 ? prev.customers + 100 : 10000,
-        products: prev.products < 500 ? prev.products + 5 : 500,
-        satisfaction: prev.satisfaction < 99 ? prev.satisfaction + 1 : 99,
-      }));
-    }, 10);
-
-    return () => clearInterval(interval);
+    setViewCount(1);
+    console.log('Page view tracked');
   }, []);
 
   // Track scroll position
@@ -303,6 +289,7 @@ export default function Home() {
                   transition: 'transform 0.3s ease, box-shadow 0.3s ease'
                 }}
               >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={product.image}
                   alt={product.name}
@@ -429,7 +416,7 @@ export default function Home() {
                   fontStyle: 'italic',
                   marginBottom: '1rem',
                   color: '#555'
-                }}>"{testimonial.content}"</div>
+                }}>&quot;{testimonial.content}&quot;</div>
                 <div style={{
                   fontWeight: 600,
                   color: '#333'
