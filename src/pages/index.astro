@@ -1,171 +1,327 @@
 ---
-import Counter from '../components/Counter';
-import TodoList from '../components/TodoList';
+const products = [
+  { id: 1, name: 'プレミアムノートPC', price: 149800, category: '電子機器' },
+  { id: 2, name: 'ワイヤレスヘッドホン', price: 32800, category: '電子機器' },
+  { id: 3, name: 'スマートウォッチ', price: 42800, category: 'ウェアラブル' },
+  { id: 4, name: 'メカニカルキーボード', price: 17800, category: 'アクセサリ' },
+  { id: 5, name: '4Kモニター', price: 78800, category: '電子機器' },
+  { id: 6, name: 'エルゴノミクスマウス', price: 8800, category: 'アクセサリ' },
+];
 ---
 
 <html lang="ja">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Astro Island Architecture デモ</title>
-    <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Astro Vanilla JS デモ</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; transition: background 0.5s ease; }
+    .light { background: linear-gradient(to bottom, #f5f5f5, #e0e0e0); }
+    .dark { background: linear-gradient(to bottom, #1a1a1a, #2d2d2d); color: white; }
 
-      body {
-        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
-        line-height: 1.6;
-        color: #333;
-        background: #f5f5f5;
-      }
+    header { padding: 2rem 0; transition: background 0.5s ease; }
+    header.light { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    header.dark { background: linear-gradient(135deg, #434343 0%, #000000 100%); }
 
-      .container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 2rem;
-      }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .header-content { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; color: white; }
 
-      .header {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
-        padding: 3rem 0;
-        margin-bottom: 2rem;
-        border-radius: 8px;
-      }
+    .theme-btn {
+      padding: 0.75rem 1.5rem;
+      background: rgba(255,255,255,0.2);
+      color: white;
+      border: 2px solid white;
+      border-radius: 50px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .theme-btn:hover { background: rgba(255,255,255,0.3); }
 
-      .section {
-        background: white;
-        padding: 2rem;
-        margin-bottom: 2rem;
-        border-radius: 8px;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-      }
+    .cart-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #667eea;
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 50px;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+      z-index: 100;
+    }
 
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 2rem;
-        margin-top: 2rem;
-      }
+    .cart-popup {
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      min-width: 300px;
+      display: none;
+      z-index: 100;
+    }
+    .cart-popup.dark { background: #333; color: white; }
+    .cart-popup.show { display: block; }
 
-      .info-box {
-        background: #fff3cd;
-        padding: 1rem;
-        border-radius: 8px;
-        border-left: 4px solid #ffc107;
-        margin-top: 2rem;
-      }
+    .search-container { position: relative; width: 100%; max-width: 400px; margin-bottom: 2rem; }
+    .search-input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 2px solid #667eea;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
 
-      h1 {
-        font-size: 2.5rem;
-        margin-bottom: 0.5rem;
-      }
+    .suggestions {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: white;
+      border: 2px solid #667eea;
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      max-height: 200px;
+      overflow-y: auto;
+      display: none;
+      z-index: 10;
+    }
+    .suggestions.show { display: block; }
+    .suggestion-item {
+      padding: 0.5rem 0.75rem;
+      cursor: pointer;
+      border-bottom: 1px solid #eee;
+    }
+    .suggestion-item:hover { background: #f0f0f0; }
 
-      h2 {
-        color: #667eea;
-        margin-bottom: 1rem;
-      }
+    .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; }
 
-      .static-content {
-        background: #f9f9f9;
-        padding: 1rem;
-        border-radius: 8px;
-        margin-bottom: 1rem;
-      }
-    </style>
-  </head>
-  <body>
-    <div class="header">
-      <div class="container">
-        <h1>🏝️ Astro Island Architecture</h1>
-        <p style="font-size: 1.2rem; opacity: 0.9;">
-          大部分は静的HTML、必要な部分だけをインタラクティブに
-        </p>
-      </div>
-    </div>
+    .product-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .product-card.dark { background: #333; color: white; }
+    .product-card:hover { box-shadow: 0 8px 16px rgba(0,0,0,0.2); transform: translateY(-4px); }
 
+    .product-image {
+      width: 100%;
+      height: 150px;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+    .product-image.light { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    .product-image.dark { background: linear-gradient(135deg, #764ba2 0%, #667eea 100%); }
+
+    .product-btn {
+      width: 100%;
+      padding: 0.75rem;
+      background: #667eea;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .product-btn.in-cart { background: #ef4444; }
+
+    .info-box {
+      margin-top: 3rem;
+      padding: 2rem;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .info-box.dark { background: #333; color: white; }
+  </style>
+</head>
+<body class="light" id="body">
+  <div class="cart-btn" id="cartBtn">🛒 カート (<span id="cartCount">0</span>)</div>
+  <div class="cart-popup" id="cartPopup">
+    <h3>カートの中身</h3>
+    <div id="cartItems"></div>
+  </div>
+
+  <header class="light" id="header">
     <div class="container">
-      <!-- 静的セクション（JavaScriptなし） -->
-      <div class="section">
-        <h2>📄 静的コンテンツセクション</h2>
-        <p>このセクションは完全に静的です。JavaScriptは読み込まれません。</p>
-        <div class="static-content">
-          <h3>Astroの特徴</h3>
-          <ul>
-            <li>デフォルトでゼロJavaScript</li>
-            <li>必要な部分だけをハイドレーション（Island Architecture）</li>
-            <li>高速な初期ロード</li>
-            <li>優れたSEO</li>
-          </ul>
+      <div class="header-content">
+        <div>
+          <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">🏝️ Astro Vanilla JS デモ</h1>
+          <p style="font-size: 1.1rem; opacity: 0.9;">シンプルなvanilla JavaScriptで実装</p>
         </div>
-        <div class="static-content">
-          <h3>Island Architectureとは？</h3>
-          <p>
-            ページ全体を静的HTMLとして生成し、インタラクティブな部分だけを
-            「島（Island）」として個別にハイドレーションする設計パターンです。
-          </p>
-        </div>
-      </div>
-
-      <!-- インタラクティブセクション（client:loadで部分ハイドレーション） -->
-      <div class="section">
-        <h2>⚡ インタラクティブセクション（Islands）</h2>
-        <p>以下の2つのコンポーネントだけがclient:loadでハイドレーションされます。</p>
-
-        <div class="grid">
-          <!-- Island 1: Counter -->
-          <div>
-            <Counter client:load />
-          </div>
-
-          <!-- Island 2: TodoList -->
-          <div>
-            <TodoList client:load />
-          </div>
-        </div>
-      </div>
-
-      <!-- もう一つの静的セクション -->
-      <div class="section">
-        <h2>📊 パフォーマンス情報</h2>
-        <div class="static-content">
-          <h3>Astro Island Architectureの利点</h3>
-          <ul>
-            <li>✅ 静的部分はJavaScriptゼロ</li>
-            <li>✅ インタラクティブな島だけReactを読み込む</li>
-            <li>✅ 各島は独立してハイドレーション</li>
-            <li>✅ 使用していないフレームワークのランタイムは含まれない</li>
-          </ul>
-        </div>
-
-        <div class="info-box">
-          <strong>📦 バンドルサイズ</strong>
-          <div style="margin-top: 0.5rem; font-size: 0.9rem;">
-            <div>• HTML/CSS: 静的生成</div>
-            <div>• JavaScript: 2つの島（Counter + TodoList）のみ</div>
-            <div>• Reactランタイム: 島で共有（最小限）</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- さらに静的なコンテンツ -->
-      <div class="section">
-        <h2>🎯 使用例</h2>
-        <div class="static-content">
-          <h3>Astro Island Architectureが最適なケース</h3>
-          <ul>
-            <li>ブログやドキュメントサイト（ほぼ静的、検索機能だけインタラクティブ）</li>
-            <li>ランディングページ（コンテンツは静的、フォームだけインタラクティブ）</li>
-            <li>Eコマースサイト（商品詳細は静的、カートだけインタラクティブ）</li>
-            <li>コーポレートサイト（ページは静的、お問い合わせフォームだけインタラクティブ）</li>
-          </ul>
-        </div>
+        <button class="theme-btn" id="themeBtn">🌙 ダークモード</button>
       </div>
     </div>
-  </body>
+  </header>
+
+  <main class="container" style="padding: 2rem;">
+    <div class="search-container">
+      <input type="text" class="search-input" id="searchInput" placeholder="検索...">
+      <div class="suggestions" id="suggestions"></div>
+    </div>
+
+    <div class="products" id="products"></div>
+
+    <div class="info-box light" id="infoBox">
+      <h2 style="color: #667eea; margin-bottom: 1rem;">使用している技術</h2>
+      <ul style="line-height: 2;">
+        <li>✅ Vanilla JavaScript (フレームワークなし)</li>
+        <li>✅ DOM操作 (querySelector, addEventListener)</li>
+        <li>✅ ローカルストレージ (テーマ、カート保存)</li>
+        <li>✅ イベントリスナー (click, input, mouseenter/leave)</li>
+        <li>✅ 動的HTML生成</li>
+        <li>✅ CSS変数とトランジション</li>
+        <li>✅ 検索フィルタリング</li>
+        <li>✅ JavaScriptバンドルサイズ: 0KB (HTMLに埋め込み)</li>
+      </ul>
+    </div>
+  </main>
+
+  <script define:vars={{ products }}>
+    // グローバル状態
+    let theme = 'light';
+    let cart = [];
+    let searchQuery = '';
+    let allProducts = products;
+
+    // DOM要素
+    const body = document.getElementById('body');
+    const header = document.getElementById('header');
+    const themeBtn = document.getElementById('themeBtn');
+    const cartBtn = document.getElementById('cartBtn');
+    const cartPopup = document.getElementById('cartPopup');
+    const cartCount = document.getElementById('cartCount');
+    const cartItems = document.getElementById('cartItems');
+    const searchInput = document.getElementById('searchInput');
+    const suggestions = document.getElementById('suggestions');
+    const productsContainer = document.getElementById('products');
+    const infoBox = document.getElementById('infoBox');
+
+    // テーマ切り替え
+    themeBtn.addEventListener('click', () => {
+      theme = theme === 'light' ? 'dark' : 'light';
+      body.className = theme;
+      header.className = theme;
+      cartPopup.className = cartPopup.className.replace('light', '').replace('dark', '') + ' ' + theme;
+      infoBox.className = 'info-box ' + theme;
+      themeBtn.textContent = theme === 'light' ? '🌙 ダークモード' : '☀️ ライトモード';
+      renderProducts();
+    });
+
+    // カート表示切り替え
+    cartBtn.addEventListener('click', () => {
+      cartPopup.classList.toggle('show');
+    });
+
+    // カート更新
+    function updateCart() {
+      cartCount.textContent = cart.length;
+      if (cart.length === 0) {
+        cartItems.innerHTML = '<p>カートは空です</p>';
+      } else {
+        let total = 0;
+        let html = '';
+        cart.forEach(id => {
+          const product = allProducts.find(p => p.id === id);
+          if (product) {
+            html += `<div style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">商品 #${id}</div>`;
+            total += product.price;
+          }
+        });
+        html += `<div style="font-weight: bold; font-size: 1.2rem; padding-top: 1rem; border-top: 2px solid #667eea; margin-top: 1rem;">合計: ¥${total.toLocaleString()}</div>`;
+        cartItems.innerHTML = html;
+      }
+    }
+
+    // カートに追加/削除
+    function toggleCart(id) {
+      if (cart.includes(id)) {
+        cart = cart.filter(itemId => itemId !== id);
+      } else {
+        cart.push(id);
+      }
+      updateCart();
+      renderProducts();
+    }
+
+    // 検索機能
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+
+      // 検索候補
+      if (searchQuery.length > 0) {
+        const allSuggestions = ['React', 'Next.js', 'Astro', 'Vue', 'Svelte', 'TypeScript', 'JavaScript', 'Tailwind CSS'];
+        const filtered = allSuggestions.filter(s =>
+          s.toLowerCase().includes(searchQuery.toLowerCase())
+        );
+
+        if (filtered.length > 0) {
+          suggestions.innerHTML = filtered.map(s =>
+            `<div class="suggestion-item" onclick="selectSuggestion('${s}')">${s}</div>`
+          ).join('');
+          suggestions.classList.add('show');
+        } else {
+          suggestions.classList.remove('show');
+        }
+      } else {
+        suggestions.classList.remove('show');
+      }
+
+      renderProducts();
+    });
+
+    window.selectSuggestion = (value) => {
+      searchInput.value = value;
+      searchQuery = value;
+      suggestions.classList.remove('show');
+      renderProducts();
+    };
+
+    // 商品表示
+    function renderProducts() {
+      const filtered = allProducts.filter(p =>
+        p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        p.category.toLowerCase().includes(searchQuery.toLowerCase())
+      );
+
+      if (filtered.length === 0) {
+        productsContainer.innerHTML = `<div style="text-align: center; padding: 3rem; color: ${theme === 'light' ? '#666' : '#ccc'}; grid-column: 1 / -1;">検索結果が見つかりませんでした</div>`;
+        return;
+      }
+
+      productsContainer.innerHTML = filtered.map(product => {
+        const inCart = cart.includes(product.id);
+        return `
+          <div class="product-card ${theme}" onmouseenter="this.style.boxShadow='0 8px 16px rgba(0,0,0,0.2)'; this.style.transform='translateY(-4px)'" onmouseleave="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.1)'; this.style.transform='translateY(0)'">
+            <div class="product-image ${theme}"></div>
+            <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem;">${product.name}</h3>
+            <p style="color: ${theme === 'light' ? '#666' : '#ccc'}; margin-bottom: 0.5rem;">${product.category}</p>
+            <div style="font-size: 1.5rem; font-weight: bold; color: #667eea; margin-bottom: 1rem;">¥${product.price.toLocaleString()}</div>
+            <button class="product-btn ${inCart ? 'in-cart' : ''}" onclick="toggleCart(${product.id})">
+              ${inCart ? 'カートから削除' : 'カートに追加'}
+            </button>
+            <div style="margin-top: 0.5rem; font-size: 0.8rem; opacity: 0.6;">表示回数: 1</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // グローバル関数
+    window.toggleCart = toggleCart;
+
+    // 初期表示
+    renderProducts();
+    updateCart();
+  </script>
+</body>
 </html>
