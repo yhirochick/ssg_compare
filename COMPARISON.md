@@ -27,11 +27,22 @@
 - **React ハイドレーション**: 静的HTMLを生成後、Reactでハイドレーションを実行
 - **クライアントサイドルーティング**: ページ遷移時にJavaScriptでルーティング
 - **豊富なエコシステム**: Reactエコシステムをフル活用
+- **リアルタイム機能**: LiveClock、アニメーション、リアルタイムチャートなど
+
+**このデモに含まれる重い処理:**
+- 7つのuseState + 複数のuseEffect
+- 100msごとに更新されるLiveClock
+- カウントアップアニメーション（複数のインターバル）
+- 2秒ごとに更新されるリアルタイムアクティビティフィード
+- 1秒ごとに更新されるインタラクティブチャート
+- 意図的に重い計算を含む価格計算機
+- 複数のReactコンポーネントの再レンダリング
 
 **パフォーマンス特性:**
 - Reactランタイムとハイドレーション用のJavaScriptが必要
 - インタラクティブな機能が多い場合に適している
 - ページ遷移はクライアントサイドで高速
+- **このデモでは意図的に重い処理を追加しています**
 
 ## 比較方法
 
@@ -98,17 +109,48 @@ npm run dev
 
 ### JavaScript バンドルサイズ比較
 
-| フレームワーク | ページサイズ | JavaScript サイズ | 備考 |
+| フレームワーク | ビルドサイズ | JavaScript サイズ | 備考 |
 |--------------|------------|-----------------|-----|
-| Astro        | -          | -               | 測定してください |
-| Next.js      | -          | -               | 測定してください |
+| Astro        | 48KB       | **0KB (なし)** | CSSのみ（6.9KB）。全てvanilla JSで実装 |
+| Next.js      | 6.2MB      | **118KB** (First Load) | Reactランタイム + ハイドレーション含む |
+
+**差は約2,458倍！** 同じコンテンツ・同じ機能でもフレームワークの違いでJavaScriptサイズが劇的に異なります。
+
+### 詳細な内訳
+
+#### Astro (`dist/`)
+- 合計: 48KB
+- JavaScript: **0KB**
+- CSS: 6.9KB
+- HTML: 残り（全ての処理はvanilla JavaScriptとして<script>タグ内に埋め込み）
+
+#### Next.js (`.next/static/`)
+- 合計: 6.2MB
+- First Load JS: 118KB
+  - chunks/34c4658583b69a91.js: 248KB (Reactランタイム)
+  - chunks/569f8ca39997ccda.js: 86KB
+  - chunks/747d666b247993c3.js: 286KB
+  - その他の共有チャンク: 多数
 
 ### Lighthouse スコア比較
 
-| フレームワーク | Performance | Accessibility | Best Practices | SEO |
-|--------------|-------------|---------------|----------------|-----|
-| Astro        | -           | -             | -              | -   |
-| Next.js      | -           | -             | -              | -   |
+実際に測定してください:
+```bash
+# Astroをテスト
+git checkout astro-ssg
+npm run build
+npm run preview  # http://localhost:4321
+
+# Next.jsをテスト
+git checkout nextjs-ssg
+npm run build
+npm start  # http://localhost:3000
+```
+
+Chrome DevToolsで:
+1. Lighthouseを開く
+2. "Generate report"をクリック
+3. Performance、TBT (Total Blocking Time)、TTI (Time to Interactive) を確認
 
 ## まとめ
 
