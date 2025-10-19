@@ -2,8 +2,23 @@
 
 import { useState, useEffect } from 'react';
 
+// Blocking initialization that runs on module load
+const moduleLoadTime = (() => {
+  const start = Date.now();
+  let sum = 0;
+  // Heavy computation during module initialization
+  for (let i = 0; i < 30000000; i++) {
+    sum += Math.sqrt(i);
+  }
+  console.log('Module initialization took:', Date.now() - start, 'ms');
+  return sum;
+})();
+
 export function LiveClock() {
   const [time, setTime] = useState(new Date());
+
+  // Use the heavy initialization result
+  const clockOffset = moduleLoadTime % 1000;
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -20,6 +35,7 @@ export function LiveClock() {
       fontSize: '0.9rem'
     }}>
       {time.toLocaleTimeString()}
+      <div style={{ fontSize: '0.7rem', opacity: 0.7 }}>+{Math.floor(clockOffset)}ms</div>
     </div>
   );
 }
@@ -27,9 +43,18 @@ export function LiveClock() {
 export function AnimatedCounter({ target, label }: { target: number; label: string }) {
   const [count, setCount] = useState(0);
 
+  // Heavy computation during render
+  const initialValue = (() => {
+    let sum = 0;
+    for (let i = 0; i < 10000000; i++) {
+      sum += Math.random();
+    }
+    return Math.floor(sum % 100);
+  })();
+
   useEffect(() => {
-    let current = 0;
-    const increment = target / 100;
+    let current = initialValue;
+    const increment = (target - initialValue) / 100;
     const timer = setInterval(() => {
       current += increment;
       if (current >= target) {
@@ -40,7 +65,7 @@ export function AnimatedCounter({ target, label }: { target: number; label: stri
       }
     }, 20);
     return () => clearInterval(timer);
-  }, [target]);
+  }, [target, initialValue]);
 
   return (
     <div>

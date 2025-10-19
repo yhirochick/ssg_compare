@@ -25,18 +25,52 @@ const testimonials = [
   { id: 4, name: 'David Kim', role: 'Developer', content: 'Great selection and competitive prices. My go-to store for tech gear.', rating: 4 },
 ];
 
+// Heavy computation that blocks initial render
+const performHeavyInitialization = () => {
+  let result = 0;
+  // Simulate expensive computation during initial render
+  for (let i = 0; i < 50000000; i++) {
+    result += Math.sqrt(i);
+  }
+  return result;
+};
+
 export default function Home() {
+  // This runs during every render, blocking the UI
+  const heavyComputationResult = performHeavyInitialization();
+
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [viewCount, setViewCount] = useState(0);
   const [cartItems, setCartItems] = useState<number[]>([]);
   const [isScrolled, setIsScrolled] = useState(false);
   const [hoveredProduct, setHoveredProduct] = useState<number | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [processedData, setProcessedData] = useState<number[]>([]);
 
   // Simulate complex client-side calculations
   useEffect(() => {
     setViewCount(1);
     console.log('Page view tracked');
+    console.log('Heavy initialization result:', heavyComputationResult);
+  }, [heavyComputationResult]);
+
+  // Heavy data processing on mount
+  useEffect(() => {
+    const startTime = Date.now();
+    const largeArray = Array.from({ length: 100000 }, (_, i) => i);
+    const processed = largeArray.map(n => n * 2).filter(n => n % 3 === 0).slice(0, 1000);
+    setProcessedData(processed);
+    console.log('Data processing took:', Date.now() - startTime, 'ms');
+  }, []);
+
+  // Multiple state updates on mount
+  useEffect(() => {
+    // Force multiple re-renders
+    for (let i = 0; i < 10; i++) {
+      setTimeout(() => {
+        setViewCount(prev => prev + 1);
+      }, i * 100);
+    }
   }, []);
 
   // Track scroll position
@@ -451,6 +485,11 @@ export default function Home() {
           <p style={{ marginTop: '0.5rem', opacity: 0.8 }}>
             Check Network tab: React + Next.js JavaScript loaded!
             Multiple components with useState, useEffect, intervals, and heavy computations.
+          </p>
+          <p style={{ marginTop: '0.5rem', opacity: 0.6, fontSize: '0.85rem' }}>
+            Heavy initialization: {heavyComputationResult.toFixed(0)} |
+            Processed items: {processedData.length} |
+            View count: {viewCount}
           </p>
         </div>
       </footer>
