@@ -82,40 +82,57 @@ Route (app)                         Size  First Load JS
 | フレームワーク | JavaScript (gzip) | 実装方法 |
 |--------------|------------------|---------|
 | Astro        | **59 KB** | Island Architecture (client:load) |
-| Next.js      | **36 KB** | Server Components + "use client" |
+| Next.js      | **114 KB (未圧縮)** → 推定70-80 KB (gzip) | Server Components + "use client" |
 
-**Next.jsの方が約23 KB軽い！**
+**⚠️ Next.jsの方が重い可能性が高い**
 
-## なぜNext.jsの方が軽いのか？
+Next.jsの"114 KB"は未圧縮サイズです。gzip後は約70-80 KBと推定され、Astroの59 KBより重くなります。
 
-### 理由1: Reactランタイムの最適化
+## なぜNext.jsの方が重いのか？
 
-- **Astro**: 完全なReactランタイムを島ごとにバンドル
+### 理由1: Reactランタイムのオーバーヘッド
+
+- **Astro**: 島ごとに最小限のReactランタイム
   - `client.BfPWZUkF.js`: 186 KB (gzip: 58.53 KB)
+  - 2つの島で共有
 
-- **Next.js**: Reactランタイムを最適化してバンドル
-  - React本体を分割・最適化
-  - 必要な部分だけを含める
+- **Next.js**: 完全なReactエコシステム
+  - **First Load JS: 114 KB (未圧縮)**
+  - React Server Components (RSC)のランタイム
+  - ハイドレーション用のコード
+  - Next.jsのルーティング機能
 
-### 理由2: ビルド時の最適化
+### 理由2: フレームワークのオーバーヘッド
 
-- **Astro**: Viteベースのビルド（汎用的）
-- **Next.js**: React専用の最適化（Turbopack）
-  - Tree shakingが強力
-  - 使用していないReactの機能を削除
+Redditでも指摘されている通り ([参考](https://www.reddit.com/r/nextjs/comments/1hitkpy/why_are_most_next_js_apps_so_slow/)):
+- Next.jsは多機能な分、初期ロードが重くなりがち
+- "use client"を使うと一気にバンドルが増える
+- ページ全体のコンテキスト（ルーティング、状態管理など）が含まれる
+
+### 理由3: 部分ハイドレーション vs フルハイドレーション
+
+- **Astro**: 本当に必要な島だけハイドレーション
+- **Next.js**: Client Componentsは全てハイドレーション対象
 
 ## 結論
 
-**同じReactコンポーネントを使っても、Next.jsの方が軽くなる場合がある**
+**Reactを使う場合でも、Astroの方が軽い**
 
 これは：
-- Next.jsがReact専用フレームワークとして高度に最適化されているため
-- AstroはマルチフレームワークなのでReact最適化が限定的
+- AstroのIsland Architectureが本当に必要な部分だけJavaScriptを読み込むため
+- Next.jsは便利な機能が多い分、オーバーヘッドが大きい
 
-ただし、Astroの強みは：
+Astroの強み：
+- **島単位の部分ハイドレーション**
 - **フレームワーク非依存**（Vue、Svelte、Solidなど使える）
 - **client:idle, client:visible**など細かい制御
 - **完全な静的サイトならJavaScriptゼロ**も可能
+
+Next.jsの強み：
+- **開発体験が優れている**
+- **Server Actions、データフェッチングなど豊富な機能**
+- **Vercelとの統合**
+- ただし、パフォーマンスは犠牲になる
 
 ## テスト方法
 
@@ -158,10 +175,13 @@ npm start  # http://localhost:3000
 - client:idle/visibleなど細かい制御が必要
 
 ### Next.jsを選ぶべき場合：
-- React専用で最適化されたパフォーマンスが欲しい
+- 開発体験を優先したい
 - Server Actionsやデータフェッチング機能が必要
 - Vercelとの統合が必要
-- **Reactだけ使うなら、Next.jsの方がバンドルが軽い**
+- **パフォーマンスよりも開発速度を優先する場合**
 
-**重要**: 今回の検証で「Astroは常に軽い」という前提が間違っていることがわかりました。
-React使用時は**Next.jsの方が軽い**場合があります。
+**重要**: 今回の検証で、**Reactを使ってもAstroの方が軽い**ことがわかりました。
+- Astro: 59 KB (gzip)
+- Next.js: 114 KB (未圧縮) → 推定70-80 KB (gzip)
+
+Island Architectureの威力です。
