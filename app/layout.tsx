@@ -1,20 +1,9 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import { AppProvider } from "./context/AppContext";
 
 export const metadata: Metadata = {
-  title: "Next.js SSG - Tech Store",
-  description: "Performance comparison between Astro and Next.js SSG",
+  title: "Next.js フル機能デモ",
+  description: "Next.jsの多機能をふんだんに使用したデモ",
 };
 
 export default function RootLayout({
@@ -23,11 +12,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+    <html lang="ja">
+      <body style={{ margin: 0, padding: 0 }}>
+        <AppProvider>
+          {children}
+        </AppProvider>
       </body>
     </html>
   );
