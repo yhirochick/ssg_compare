@@ -4,31 +4,30 @@ import { useState, useEffect } from 'react';
 import { LiveClock, AnimatedCounter, RealtimeActivityFeed, ProductRecommendations, PriceCalculator, InteractiveChart } from './components/HeavyComponent';
 
 const products = [
-  { id: 1, name: 'Premium Laptop', price: 1299, category: 'Electronics', image: 'https://picsum.photos/seed/laptop/400/300' },
-  { id: 2, name: 'Wireless Headphones', price: 299, category: 'Electronics', image: 'https://picsum.photos/seed/headphones/400/300' },
-  { id: 3, name: 'Smart Watch', price: 399, category: 'Wearables', image: 'https://picsum.photos/seed/watch/400/300' },
-  { id: 4, name: 'Mechanical Keyboard', price: 159, category: 'Accessories', image: 'https://picsum.photos/seed/keyboard/400/300' },
-  { id: 5, name: '4K Monitor', price: 699, category: 'Electronics', image: 'https://picsum.photos/seed/monitor/400/300' },
-  { id: 6, name: 'Ergonomic Mouse', price: 79, category: 'Accessories', image: 'https://picsum.photos/seed/mouse/400/300' },
-  { id: 7, name: 'USB-C Hub', price: 49, category: 'Accessories', image: 'https://picsum.photos/seed/hub/400/300' },
-  { id: 8, name: 'Webcam HD', price: 129, category: 'Electronics', image: 'https://picsum.photos/seed/webcam/400/300' },
-  { id: 9, name: 'Desk Lamp', price: 59, category: 'Furniture', image: 'https://picsum.photos/seed/lamp/400/300' },
-  { id: 10, name: 'Office Chair', price: 449, category: 'Furniture', image: 'https://picsum.photos/seed/chair/400/300' },
-  { id: 11, name: 'Standing Desk', price: 799, category: 'Furniture', image: 'https://picsum.photos/seed/desk/400/300' },
-  { id: 12, name: 'Tablet Pro', price: 899, category: 'Electronics', image: 'https://picsum.photos/seed/tablet/400/300' },
+  { id: 1, name: 'プレミアムノートPC', price: 149800, category: '電子機器', image: 'https://picsum.photos/seed/laptop/400/300' },
+  { id: 2, name: 'ワイヤレスヘッドホン', price: 32800, category: '電子機器', image: 'https://picsum.photos/seed/headphones/400/300' },
+  { id: 3, name: 'スマートウォッチ', price: 42800, category: 'ウェアラブル', image: 'https://picsum.photos/seed/watch/400/300' },
+  { id: 4, name: 'メカニカルキーボード', price: 17800, category: 'アクセサリ', image: 'https://picsum.photos/seed/keyboard/400/300' },
+  { id: 5, name: '4Kモニター', price: 78800, category: '電子機器', image: 'https://picsum.photos/seed/monitor/400/300' },
+  { id: 6, name: 'エルゴノミクスマウス', price: 8800, category: 'アクセサリ', image: 'https://picsum.photos/seed/mouse/400/300' },
+  { id: 7, name: 'USB-Cハブ', price: 5800, category: 'アクセサリ', image: 'https://picsum.photos/seed/hub/400/300' },
+  { id: 8, name: 'Webカメラ HD', price: 14800, category: '電子機器', image: 'https://picsum.photos/seed/webcam/400/300' },
+  { id: 9, name: 'デスクライト', price: 6800, category: '家具', image: 'https://picsum.photos/seed/lamp/400/300' },
+  { id: 10, name: 'オフィスチェア', price: 49800, category: '家具', image: 'https://picsum.photos/seed/chair/400/300' },
+  { id: 11, name: 'スタンディングデスク', price: 88800, category: '家具', image: 'https://picsum.photos/seed/desk/400/300' },
+  { id: 12, name: 'タブレット Pro', price: 98800, category: '電子機器', image: 'https://picsum.photos/seed/tablet/400/300' },
 ];
 
 const testimonials = [
-  { id: 1, name: 'Sarah Johnson', role: 'Software Engineer', content: 'This is the best tech store I have ever used. Fast shipping and great quality!', rating: 5 },
-  { id: 2, name: 'Michael Chen', role: 'Designer', content: 'Amazing products and excellent customer service. Highly recommended!', rating: 5 },
-  { id: 3, name: 'Emily Rodriguez', role: 'Product Manager', content: 'The quality of products exceeded my expectations. Will definitely buy again!', rating: 5 },
-  { id: 4, name: 'David Kim', role: 'Developer', content: 'Great selection and competitive prices. My go-to store for tech gear.', rating: 4 },
+  { id: 1, name: '佐藤太郎', role: 'ソフトウェアエンジニア', content: 'これまで利用したテックストアの中で最高です。配送が早く、品質も素晴らしい！', rating: 5 },
+  { id: 2, name: '田中花子', role: 'デザイナー', content: '素晴らしい製品と優れたカスタマーサービス。強くお勧めします！', rating: 5 },
+  { id: 3, name: '鈴木一郎', role: 'プロダクトマネージャー', content: '製品の品質が期待を超えていました。また購入します！', rating: 5 },
+  { id: 4, name: '山田次郎', role: '開発者', content: '素晴らしい品揃えと競争力のある価格。テック機器を買うならここです。', rating: 4 },
 ];
 
-// Heavy computation that blocks initial render
+// 重い初期化処理（Astroと同じ）
 const performHeavyInitialization = () => {
   let result = 0;
-  // Simulate expensive computation during initial render
   for (let i = 0; i < 50000000; i++) {
     result += Math.sqrt(i);
   }
@@ -36,10 +35,10 @@ const performHeavyInitialization = () => {
 };
 
 export default function Home() {
-  // This runs during every render, blocking the UI
+  // レンダリング時の重い処理
   const heavyComputationResult = performHeavyInitialization();
 
-  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [selectedCategory, setSelectedCategory] = useState('すべて');
   const [viewCount, setViewCount] = useState(0);
   const [cartItems, setCartItems] = useState<number[]>([]);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -47,14 +46,14 @@ export default function Home() {
   const [searchQuery, setSearchQuery] = useState('');
   const [processedData, setProcessedData] = useState<number[]>([]);
 
-  // Simulate complex client-side calculations
+  // 初期化処理
   useEffect(() => {
     setViewCount(1);
     console.log('Page view tracked');
     console.log('Heavy initialization result:', heavyComputationResult);
   }, [heavyComputationResult]);
 
-  // Heavy data processing on mount
+  // 重いデータ処理
   useEffect(() => {
     const startTime = Date.now();
     const largeArray = Array.from({ length: 100000 }, (_, i) => i);
@@ -63,9 +62,8 @@ export default function Home() {
     console.log('Data processing took:', Date.now() - startTime, 'ms');
   }, []);
 
-  // Multiple state updates on mount
+  // 複数の状態更新
   useEffect(() => {
-    // Force multiple re-renders
     for (let i = 0; i < 10; i++) {
       setTimeout(() => {
         setViewCount(prev => prev + 1);
@@ -73,7 +71,7 @@ export default function Home() {
     }
   }, []);
 
-  // Track scroll position
+  // スクロール監視
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
@@ -82,20 +80,20 @@ export default function Home() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Simulate analytics tracking
+  // アナリティクス
   useEffect(() => {
     console.log('Category changed:', selectedCategory);
     console.log('Search query:', searchQuery);
   }, [selectedCategory, searchQuery]);
 
-  // Filter products
+  // 商品フィルター
   const filteredProducts = products.filter(product => {
-    const matchesCategory = selectedCategory === 'All' || product.category === selectedCategory;
+    const matchesCategory = selectedCategory === 'すべて' || product.category === selectedCategory;
     const matchesSearch = product.name.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
   });
 
-  const categories = ['All', ...Array.from(new Set(products.map(p => p.category)))];
+  const categories = ['すべて', ...Array.from(new Set(products.map(p => p.category)))];
 
   const addToCart = (productId: number) => {
     setCartItems(prev => [...prev, productId]);
@@ -103,7 +101,7 @@ export default function Home() {
   };
 
   return (
-    <div>
+    <div style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif' }}>
       <header style={{
         background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
         color: 'white',
@@ -119,18 +117,17 @@ export default function Home() {
           margin: '0 auto',
           padding: '0 20px'
         }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
             <div>
               <h1 style={{
                 fontSize: '2.5rem',
-                marginBottom: '0.5rem',
                 margin: 0
-              }}>Tech Store</h1>
+              }}>テックストア</h1>
               <p style={{
                 fontSize: '1.2rem',
                 opacity: 0.9,
                 margin: '0.5rem 0'
-              }}>Premium quality products for developers and designers</p>
+              }}>開発者とデザイナーのための高品質製品</p>
               <span style={{
                 display: 'inline-block',
                 background: 'rgba(255,255,255,0.2)',
@@ -138,7 +135,7 @@ export default function Home() {
                 borderRadius: '20px',
                 fontSize: '0.9rem',
                 marginTop: '0.5rem'
-              }}>Built with Next.js SSG</span>
+              }}>Next.js SSGで構築</span>
             </div>
             <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
               <LiveClock />
@@ -149,7 +146,7 @@ export default function Home() {
                 textAlign: 'center'
               }}>
                 <div style={{ fontSize: '1.5rem', fontWeight: 'bold' }}>{cartItems.length}</div>
-                <div style={{ fontSize: '0.9rem' }}>Cart Items</div>
+                <div style={{ fontSize: '0.9rem' }}>カート</div>
               </div>
             </div>
           </div>
@@ -170,15 +167,15 @@ export default function Home() {
             fontSize: '2rem',
             marginBottom: '1rem',
             color: '#667eea'
-          }}>React Hydration with Client-Side JavaScript</h2>
+          }}>Reactハイドレーション + クライアントサイドJavaScript</h2>
           <p style={{
             fontSize: '1.1rem',
             color: '#666',
             maxWidth: '600px',
             margin: '0 auto 1rem'
           }}>
-            This page uses React hooks (useState, useEffect) for interactivity.
-            Check the Network tab to see the JavaScript bundle size difference.
+            このページはNext.jsで構築されています。React hooks (useState, useEffect) を使用します。
+            Networkタブでバンドルサイズの違いを確認してください！
           </p>
           <div style={{
             display: 'inline-block',
@@ -188,15 +185,12 @@ export default function Home() {
             fontSize: '0.9rem',
             color: '#666'
           }}>
-            Page views: {viewCount} | Cart: {cartItems.length} items
+            ページビュー: {viewCount} | カート: {cartItems.length} 点
           </div>
         </div>
       </section>
 
       <section style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-        gap: '2rem',
         background: 'white',
         padding: '3rem 0',
         textAlign: 'center'
@@ -207,69 +201,35 @@ export default function Home() {
           padding: '0 20px',
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-          gap: '2rem',
-          width: '100%'
+          gap: '2rem'
         }}>
           <div>
             <AnimatedCounter target={10000} label="+" />
-            <p style={{
-              fontSize: '1.1rem',
-              color: '#666',
-              margin: '0.5rem 0 0 0'
-            }}>Happy Customers</p>
+            <p style={{ fontSize: '1.1rem', color: '#666', marginTop: '0.5rem' }}>満足したお客様</p>
           </div>
           <div>
             <AnimatedCounter target={500} label="+" />
-            <p style={{
-              fontSize: '1.1rem',
-              color: '#666',
-              margin: '0.5rem 0 0 0'
-            }}>Products</p>
+            <p style={{ fontSize: '1.1rem', color: '#666', marginTop: '0.5rem' }}>商品数</p>
           </div>
           <div>
             <AnimatedCounter target={99} label="%" />
-            <p style={{
-              fontSize: '1.1rem',
-              color: '#666',
-              margin: '0.5rem 0 0 0'
-            }}>Satisfaction Rate</p>
+            <p style={{ fontSize: '1.1rem', color: '#666', marginTop: '0.5rem' }}>満足度</p>
           </div>
           <div>
-            <h3 style={{
-              fontSize: '3rem',
-              color: '#667eea',
-              marginBottom: '0.5rem',
-              margin: 0
-            }}>24/7</h3>
-            <p style={{
-              fontSize: '1.1rem',
-              color: '#666',
-              margin: '0.5rem 0 0 0'
-            }}>Support</p>
+            <h3 style={{ fontSize: '3rem', color: '#667eea', margin: 0 }}>24/7</h3>
+            <p style={{ fontSize: '1.1rem', color: '#666', marginTop: '0.5rem' }}>サポート</p>
           </div>
         </div>
       </section>
 
-      <section style={{
-        padding: '3rem 0',
-        background: '#f5f5f5'
-      }}>
-        <div style={{
-          maxWidth: '1200px',
-          margin: '0 auto',
-          padding: '0 20px'
-        }}>
-          <h2 style={{
-            fontSize: '2rem',
-            marginBottom: '2rem',
-            textAlign: 'center',
-            color: '#333'
-          }}>Featured Products</h2>
+      <section style={{ padding: '3rem 0', background: '#f5f5f5' }}>
+        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 20px' }}>
+          <h2 style={{ fontSize: '2rem', marginBottom: '2rem', textAlign: 'center', color: '#333' }}>おすすめ商品</h2>
 
           <div style={{ marginBottom: '2rem' }}>
             <input
               type="text"
-              placeholder="Search products..."
+              placeholder="商品を検索..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               style={{
@@ -353,7 +313,7 @@ export default function Home() {
                     fontWeight: 700,
                     color: '#667eea',
                     marginBottom: '1rem'
-                  }}>${product.price}</div>
+                  }}>¥{product.price.toLocaleString()}</div>
                   <button
                     onClick={() => addToCart(product.id)}
                     style={{
@@ -369,7 +329,7 @@ export default function Home() {
                       transition: 'background 0.3s ease'
                     }}
                   >
-                    {cartItems.includes(product.id) ? '✓ Added' : 'Add to Cart'}
+                    {cartItems.includes(product.id) ? '✓ 追加済み' : 'カートに追加'}
                   </button>
                 </div>
               </div>
@@ -383,7 +343,7 @@ export default function Home() {
               fontSize: '1.2rem',
               color: '#666'
             }}>
-              No products found matching your criteria.
+              条件に一致する商品が見つかりません。
             </div>
           )}
         </div>
@@ -403,7 +363,7 @@ export default function Home() {
             marginBottom: '2rem',
             textAlign: 'center',
             color: '#333'
-          }}>Real-time Features (Heavy JavaScript)</h2>
+          }}>リアルタイム機能（重いJavaScript）</h2>
           <div style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
@@ -433,7 +393,7 @@ export default function Home() {
             marginBottom: '2rem',
             textAlign: 'center',
             color: '#333'
-          }}>What Our Customers Say</h2>
+          }}>お客様の声</h2>
           <div style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
@@ -450,7 +410,7 @@ export default function Home() {
                   fontStyle: 'italic',
                   marginBottom: '1rem',
                   color: '#555'
-                }}>&quot;{testimonial.content}&quot;</div>
+                }}>「{testimonial.content}」</div>
                 <div style={{
                   fontWeight: 600,
                   color: '#333'
@@ -481,15 +441,15 @@ export default function Home() {
           margin: '0 auto',
           padding: '0 20px'
         }}>
-          <p>&copy; 2025 Tech Store. Built with Next.js for SSG Performance Comparison.</p>
+          <p>&copy; 2025 テックストア. SSGパフォーマンス比較のためNext.jsで構築</p>
           <p style={{ marginTop: '0.5rem', opacity: 0.8 }}>
-            Check Network tab: React + Next.js JavaScript loaded!
-            Multiple components with useState, useEffect, intervals, and heavy computations.
+            Networkタブを確認: React + Next.js JavaScript読み込み！
+            複数のコンポーネント、useState、useEffect、インターバル、重い計算処理を含みます。
           </p>
           <p style={{ marginTop: '0.5rem', opacity: 0.6, fontSize: '0.85rem' }}>
-            Heavy initialization: {heavyComputationResult.toFixed(0)} |
-            Processed items: {processedData.length} |
-            View count: {viewCount}
+            重い初期化: {heavyComputationResult.toFixed(0)} |
+            処理済みアイテム: {processedData.length} |
+            ビュー数: {viewCount}
           </p>
         </div>
       </footer>

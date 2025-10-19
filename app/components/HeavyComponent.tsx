@@ -83,16 +83,16 @@ export function RealtimeActivityFeed() {
 
   useEffect(() => {
     const messages = [
-      'John purchased Premium Laptop',
-      'Sarah added Smart Watch to cart',
-      'Mike reviewed Wireless Headphones',
-      'Emma bought Standing Desk',
-      'Alex viewed 4K Monitor',
-      'Lisa added Mechanical Keyboard',
-      'Tom purchased Webcam HD',
-      'Anna browsing Electronics',
-      'Chris added Office Chair',
-      'Kate purchased Tablet Pro'
+      '山田さんがプレミアムノートPCを購入',
+      '佐藤さんがスマートウォッチをカートに追加',
+      '田中さんがワイヤレスヘッドホンをレビュー',
+      '鈴木さんがスタンディングデスクを購入',
+      '高橋さんが4Kモニターを閲覧',
+      '伊藤さんがメカニカルキーボードを追加',
+      '渡辺さんがWebカメラ HDを購入',
+      '中村さんが電子機器を閲覧中',
+      '小林さんがオフィスチェアを追加',
+      '加藤さんがタブレット Proを購入'
     ];
 
     const addActivity = () => {
@@ -112,7 +112,7 @@ export function RealtimeActivityFeed() {
       borderRadius: '12px',
       boxShadow: '0 4px 6px rgba(0,0,0,0.1)'
     }}>
-      <h3 style={{ marginBottom: '1rem', color: '#667eea' }}>Live Activity</h3>
+      <h3 style={{ marginBottom: '1rem', color: '#667eea' }}>ライブアクティビティ</h3>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
         {activities.map((activity, index) => (
           <div
@@ -149,9 +149,9 @@ export function ProductRecommendations({ currentProductId }: { currentProductId?
     setLoading(true);
     setTimeout(() => {
       const products = [
-        { id: 1, name: 'Premium Laptop', price: 1299 },
-        { id: 2, name: 'Wireless Headphones', price: 299 },
-        { id: 3, name: 'Smart Watch', price: 399 },
+        { id: 1, name: 'プレミアムノートPC', price: 149800 },
+        { id: 2, name: 'ワイヤレスヘッドホン', price: 32800 },
+        { id: 3, name: 'スマートウォッチ', price: 42800 },
       ];
       setRecommendations(products);
       setLoading(false);
@@ -159,12 +159,12 @@ export function ProductRecommendations({ currentProductId }: { currentProductId?
   }, [currentProductId]);
 
   if (loading) {
-    return <div>Loading recommendations...</div>;
+    return <div>おすすめを読み込み中...</div>;
   }
 
   return (
     <div style={{ marginTop: '2rem' }}>
-      <h3 style={{ color: '#667eea', marginBottom: '1rem' }}>Recommended for you</h3>
+      <h3 style={{ color: '#667eea', marginBottom: '1rem' }}>あなたへのおすすめ</h3>
       <div style={{ display: 'flex', gap: '1rem', overflowX: 'auto' }}>
         {recommendations.map(product => (
           <div key={product.id} style={{
@@ -175,7 +175,7 @@ export function ProductRecommendations({ currentProductId }: { currentProductId?
             boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
           }}>
             <div style={{ fontWeight: 600 }}>{product.name}</div>
-            <div style={{ color: '#667eea', fontSize: '1.2rem' }}>${product.price}</div>
+            <div style={{ color: '#667eea', fontSize: '1.2rem' }}>¥{product.price.toLocaleString()}</div>
           </div>
         ))}
       </div>
@@ -186,7 +186,7 @@ export function ProductRecommendations({ currentProductId }: { currentProductId?
 export function PriceCalculator() {
   const [quantity, setQuantity] = useState(1);
   const [discount, setDiscount] = useState(0);
-  const [basePrice] = useState(1299);
+  const [basePrice] = useState(149800);
 
   const calculateTotal = () => {
     // Intentionally heavy calculation
@@ -205,10 +205,10 @@ export function PriceCalculator() {
       boxShadow: '0 4px 6px rgba(0,0,0,0.1)',
       marginTop: '2rem'
     }}>
-      <h3 style={{ color: '#667eea', marginBottom: '1rem' }}>Price Calculator</h3>
+      <h3 style={{ color: '#667eea', marginBottom: '1rem' }}>価格計算機</h3>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
         <div>
-          <label>Quantity:</label>
+          <label>数量: {quantity}</label>
           <input
             type="range"
             min="1"
@@ -217,10 +217,9 @@ export function PriceCalculator() {
             onChange={(e) => setQuantity(Number(e.target.value))}
             style={{ width: '100%' }}
           />
-          <span>{quantity}</span>
         </div>
         <div>
-          <label>Discount (%):</label>
+          <label>割引 (%): {discount}</label>
           <input
             type="range"
             min="0"
@@ -229,7 +228,6 @@ export function PriceCalculator() {
             onChange={(e) => setDiscount(Number(e.target.value))}
             style={{ width: '100%' }}
           />
-          <span>{discount}%</span>
         </div>
         <div style={{
           fontSize: '2rem',
@@ -237,7 +235,7 @@ export function PriceCalculator() {
           color: '#667eea',
           marginTop: '1rem'
         }}>
-          Total: ${calculateTotal().toFixed(2)}
+          合計: ¥{Math.floor(calculateTotal()).toLocaleString()}
         </div>
       </div>
     </div>
@@ -264,7 +262,7 @@ export function InteractiveChart() {
       boxShadow: '0 4px 6px rgba(0,0,0,0.1)',
       marginTop: '2rem'
     }}>
-      <h3 style={{ color: '#667eea', marginBottom: '1rem' }}>Sales Chart (Live)</h3>
+      <h3 style={{ color: '#667eea', marginBottom: '1rem' }}>売上チャート（ライブ）</h3>
       <div style={{ display: 'flex', alignItems: 'flex-end', gap: '0.5rem', height: '200px' }}>
         {data.map((value, index) => (
           <div
