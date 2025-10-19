@@ -1,3 +1,7 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+
 const products = [
   { id: 1, name: 'Premium Laptop', price: 1299, category: 'Electronics', image: 'https://picsum.photos/seed/laptop/400/300' },
   { id: 2, name: 'Wireless Headphones', price: 299, category: 'Electronics', image: 'https://picsum.photos/seed/headphones/400/300' },
@@ -21,37 +25,110 @@ const testimonials = [
 ];
 
 export default function Home() {
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [viewCount, setViewCount] = useState(0);
+  const [cartItems, setCartItems] = useState<number[]>([]);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [animatedStats, setAnimatedStats] = useState({ customers: 0, products: 0, satisfaction: 0 });
+  const [hoveredProduct, setHoveredProduct] = useState<number | null>(null);
+  const [searchQuery, setSearchQuery] = useState('');
+
+  // Simulate complex client-side calculations
+  useEffect(() => {
+    setViewCount(prev => prev + 1);
+    console.log('Page view tracked:', viewCount);
+  }, []);
+
+  // Animate statistics on mount
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setAnimatedStats(prev => ({
+        customers: prev.customers < 10000 ? prev.customers + 100 : 10000,
+        products: prev.products < 500 ? prev.products + 5 : 500,
+        satisfaction: prev.satisfaction < 99 ? prev.satisfaction + 1 : 99,
+      }));
+    }, 10);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  // Track scroll position
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Simulate analytics tracking
+  useEffect(() => {
+    console.log('Category changed:', selectedCategory);
+    console.log('Search query:', searchQuery);
+  }, [selectedCategory, searchQuery]);
+
+  // Filter products
+  const filteredProducts = products.filter(product => {
+    const matchesCategory = selectedCategory === 'All' || product.category === selectedCategory;
+    const matchesSearch = product.name.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesCategory && matchesSearch;
+  });
+
+  const categories = ['All', ...Array.from(new Set(products.map(p => p.category)))];
+
+  const addToCart = (productId: number) => {
+    setCartItems(prev => [...prev, productId]);
+    console.log('Added to cart:', productId);
+  };
+
   return (
     <div>
       <header style={{
         background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
         color: 'white',
         padding: '2rem 0',
-        boxShadow: '0 2px 10px rgba(0,0,0,0.1)'
+        boxShadow: isScrolled ? '0 4px 20px rgba(0,0,0,0.2)' : '0 2px 10px rgba(0,0,0,0.1)',
+        position: 'sticky',
+        top: 0,
+        zIndex: 1000,
+        transition: 'box-shadow 0.3s ease'
       }}>
         <div style={{
           maxWidth: '1200px',
           margin: '0 auto',
           padding: '0 20px'
         }}>
-          <h1 style={{
-            fontSize: '2.5rem',
-            marginBottom: '0.5rem',
-            margin: 0
-          }}>Tech Store</h1>
-          <p style={{
-            fontSize: '1.2rem',
-            opacity: 0.9,
-            margin: '0.5rem 0'
-          }}>Premium quality products for developers and designers</p>
-          <span style={{
-            display: 'inline-block',
-            background: 'rgba(255,255,255,0.2)',
-            padding: '0.5rem 1rem',
-            borderRadius: '20px',
-            fontSize: '0.9rem',
-            marginTop: '0.5rem'
-          }}>Built with Next.js SSG</span>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div>
+              <h1 style={{
+                fontSize: '2.5rem',
+                marginBottom: '0.5rem',
+                margin: 0
+              }}>Tech Store</h1>
+              <p style={{
+                fontSize: '1.2rem',
+                opacity: 0.9,
+                margin: '0.5rem 0'
+              }}>Premium quality products for developers and designers</p>
+              <span style={{
+                display: 'inline-block',
+                background: 'rgba(255,255,255,0.2)',
+                padding: '0.5rem 1rem',
+                borderRadius: '20px',
+                fontSize: '0.9rem',
+                marginTop: '0.5rem'
+              }}>Built with Next.js SSG</span>
+            </div>
+            <div style={{
+              background: 'rgba(255,255,255,0.2)',
+              padding: '1rem',
+              borderRadius: '10px',
+              textAlign: 'center'
+            }}>
+              <div style={{ fontSize: '1.5rem', fontWeight: 'bold' }}>{cartItems.length}</div>
+              <div style={{ fontSize: '0.9rem' }}>Cart Items</div>
+            </div>
+          </div>
         </div>
       </header>
 
@@ -74,11 +151,21 @@ export default function Home() {
             fontSize: '1.1rem',
             color: '#666',
             maxWidth: '600px',
-            margin: '0 auto'
+            margin: '0 auto 1rem'
           }}>
-            This page is built with Next.js and includes React runtime for hydration.
+            This page uses React hooks (useState, useEffect) for interactivity.
             Check the Network tab to see the JavaScript bundle size difference.
           </p>
+          <div style={{
+            display: 'inline-block',
+            background: '#f0f0f0',
+            padding: '0.5rem 1rem',
+            borderRadius: '8px',
+            fontSize: '0.9rem',
+            color: '#666'
+          }}>
+            Page views: {viewCount} | Cart: {cartItems.length} items
+          </div>
         </div>
       </section>
 
@@ -105,7 +192,7 @@ export default function Home() {
               color: '#667eea',
               marginBottom: '0.5rem',
               margin: 0
-            }}>10k+</h3>
+            }}>{animatedStats.customers}+</h3>
             <p style={{
               fontSize: '1.1rem',
               color: '#666',
@@ -118,7 +205,7 @@ export default function Home() {
               color: '#667eea',
               marginBottom: '0.5rem',
               margin: 0
-            }}>500+</h3>
+            }}>{animatedStats.products}+</h3>
             <p style={{
               fontSize: '1.1rem',
               color: '#666',
@@ -131,7 +218,7 @@ export default function Home() {
               color: '#667eea',
               marginBottom: '0.5rem',
               margin: 0
-            }}>99%</h3>
+            }}>{animatedStats.satisfaction}%</h3>
             <p style={{
               fontSize: '1.1rem',
               color: '#666',
@@ -169,20 +256,64 @@ export default function Home() {
             textAlign: 'center',
             color: '#333'
           }}>Featured Products</h2>
+
+          <div style={{ marginBottom: '2rem' }}>
+            <input
+              type="text"
+              placeholder="Search products..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              style={{
+                width: '100%',
+                padding: '1rem',
+                fontSize: '1rem',
+                borderRadius: '8px',
+                border: '2px solid #ddd',
+                marginBottom: '1rem'
+              }}
+            />
+            <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center' }}>
+              {categories.map(cat => (
+                <button
+                  key={cat}
+                  onClick={() => setSelectedCategory(cat)}
+                  style={{
+                    padding: '0.75rem 1.5rem',
+                    background: selectedCategory === cat ? '#667eea' : 'white',
+                    color: selectedCategory === cat ? 'white' : '#667eea',
+                    border: '2px solid #667eea',
+                    borderRadius: '8px',
+                    cursor: 'pointer',
+                    fontWeight: 600,
+                    transition: 'all 0.3s ease'
+                  }}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
             gap: '2rem',
             marginBottom: '3rem'
           }}>
-            {products.map(product => (
-              <div key={product.id} style={{
-                background: 'white',
-                borderRadius: '12px',
-                overflow: 'hidden',
-                boxShadow: '0 4px 6px rgba(0,0,0,0.1)',
-                transition: 'transform 0.3s ease, box-shadow 0.3s ease'
-              }}>
+            {filteredProducts.map(product => (
+              <div
+                key={product.id}
+                onMouseEnter={() => setHoveredProduct(product.id)}
+                onMouseLeave={() => setHoveredProduct(null)}
+                style={{
+                  background: 'white',
+                  borderRadius: '12px',
+                  overflow: 'hidden',
+                  boxShadow: hoveredProduct === product.id ? '0 8px 16px rgba(0,0,0,0.15)' : '0 4px 6px rgba(0,0,0,0.1)',
+                  transform: hoveredProduct === product.id ? 'translateY(-5px)' : 'translateY(0)',
+                  transition: 'transform 0.3s ease, box-shadow 0.3s ease'
+                }}
+              >
                 <img
                   src={product.image}
                   alt={product.name}
@@ -210,12 +341,41 @@ export default function Home() {
                   <div style={{
                     fontSize: '1.5rem',
                     fontWeight: 700,
-                    color: '#667eea'
+                    color: '#667eea',
+                    marginBottom: '1rem'
                   }}>${product.price}</div>
+                  <button
+                    onClick={() => addToCart(product.id)}
+                    style={{
+                      width: '100%',
+                      padding: '0.75rem',
+                      background: cartItems.includes(product.id) ? '#48bb78' : '#667eea',
+                      color: 'white',
+                      border: 'none',
+                      borderRadius: '8px',
+                      cursor: 'pointer',
+                      fontWeight: 600,
+                      fontSize: '1rem',
+                      transition: 'background 0.3s ease'
+                    }}
+                  >
+                    {cartItems.includes(product.id) ? '✓ Added' : 'Add to Cart'}
+                  </button>
                 </div>
               </div>
             ))}
           </div>
+
+          {filteredProducts.length === 0 && (
+            <div style={{
+              textAlign: 'center',
+              padding: '3rem',
+              fontSize: '1.2rem',
+              color: '#666'
+            }}>
+              No products found matching your criteria.
+            </div>
+          )}
         </div>
       </section>
 
@@ -282,7 +442,10 @@ export default function Home() {
           padding: '0 20px'
         }}>
           <p>&copy; 2025 Tech Store. Built with Next.js for SSG Performance Comparison.</p>
-          <p style={{ marginTop: '0.5rem', opacity: 0.8 }}>Check Network tab: React + Next.js JavaScript loaded!</p>
+          <p style={{ marginTop: '0.5rem', opacity: 0.8 }}>
+            Check Network tab: React + Next.js JavaScript loaded!
+            Using useState, useEffect, and event handlers.
+          </p>
         </div>
       </footer>
     </div>
